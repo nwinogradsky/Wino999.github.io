@@ -8,25 +8,32 @@
         :root {
             --bg: #070b12;
             --surface: #0f1623;
-            --surface-soft: rgba(15, 22, 35, 0.78);
             --surface-hover: #152033;
             --text: #f8fafc;
             --text-soft: #cbd5e1;
             --muted: #94a3b8;
-            --line: rgba(255, 255, 255, 0.10);
+            --line: rgba(255, 255, 255, 0.11);
             --orange: #ff6b1a;
             --orange-soft: #ff8c4b;
-            --orange-tint: rgba(255, 107, 26, 0.11);
+            --orange-tint: rgba(255, 107, 26, 0.12);
             --cyan: #38bdf8;
         }
 
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        html { scroll-behavior: smooth; }
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            background: var(--bg);
+            background-color: var(--bg);
             color: var(--text);
-            line-height: 1.6;
+            line-height: 1.55;
             overflow-x: hidden;
         }
 
@@ -38,115 +45,121 @@
             z-index: 2;
         }
 
-        @keyframes fadeUp {
-            from { opacity: 0; transform: translateY(16px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
         @keyframes pulseOrange {
             0%, 100% { box-shadow: 0 0 0 0 rgba(255, 107, 26, 0.35); }
-            50% { box-shadow: 0 0 0 11px rgba(255, 107, 26, 0); }
-        }
-        @keyframes slowDrift {
-            0% { transform: scale(1.08) translate(0, 0); }
-            50% { transform: scale(1.13) translate(-10px, -6px); }
-            100% { transform: scale(1.08) translate(0, 0); }
+            50% { box-shadow: 0 0 0 10px rgba(255, 107, 26, 0); }
         }
 
-        .anim-up { animation: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both; }
-        .delay-1 { animation-delay: 0.1s; }
-        .delay-2 { animation-delay: 0.2s; }
-
-        /* --- HERO --- */
-        header.hero {
+        /* --- HERO (CALIBRÉ LIGNE DE FLOTTAISON) --- */
+        .hero {
             position: relative;
-            min-height: 92vh;
+            min-height: 78vh;
+            max-height: 820px;
             display: flex;
             align-items: center;
             text-align: center;
-            padding: 72px 0;
+            padding: 44px 0;
             border-bottom: 1px solid var(--line);
             overflow: hidden;
         }
+
         .hero-bg {
             position: absolute;
-            inset: -28px;
+            inset: -24px;
             background-image: url("https://images.presentationgo.com/2025/05/night-runner-motion-blur.jpg");
             background-size: cover;
             background-position: center;
             filter: blur(11px) contrast(1.08);
             opacity: 0.22;
-            animation: slowDrift 16s ease-in-out infinite;
             z-index: 0;
         }
+
         .hero-overlay {
             position: absolute;
             inset: 0;
-            background: linear-gradient(180deg, rgba(7, 11, 18, 0.72) 0%, rgba(7, 11, 18, 0.97) 100%);
+            background: linear-gradient(180deg, rgba(7, 11, 18, 0.72) 0%, rgba(7, 11, 18, 0.96) 100%);
             z-index: 1;
         }
+
         .eyebrow {
             display: inline-block;
-            font-size: 0.78rem;
+            font-size: 0.75rem;
             font-weight: 800;
             letter-spacing: 0.14em;
             text-transform: uppercase;
             color: var(--cyan);
-            margin-bottom: 18px;
-            padding: 6px 14px;
-            border: 1px solid rgba(56, 189, 248, 0.28);
+            margin-bottom: 14px;
+            padding: 5px 12px;
+            border: 1px solid rgba(56, 189, 248, 0.3);
             border-radius: 999px;
-            background: rgba(56, 189, 248, 0.06);
+            background: rgba(56, 189, 248, 0.07);
         }
-        h1 {
-            font-size: clamp(2.1rem, 4.2vw, 3.4rem);
+
+        .hero h1 {
+            font-size: clamp(2rem, 3.8vw, 3.15rem);
             font-weight: 900;
             line-height: 1.12;
             letter-spacing: -0.03em;
-            max-width: 960px;
-            margin: 0 auto 24px;
+            max-width: 940px;
+            margin: 0 auto 16px;
             color: var(--orange-soft);
         }
+
         .hero-sub {
-            font-size: 1.12rem;
+            font-size: clamp(1rem, 1.3vw, 1.12rem);
             color: var(--text-soft);
-            max-width: 800px;
-            margin: 0 auto 38px;
+            max-width: 760px;
+            margin: 0 auto 24px;
         }
+
         .actions {
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
-            gap: 14px;
+            gap: 12px;
         }
+
         .btn {
             display: inline-block;
-            padding: 14px 26px;
+            padding: 12px 22px;
             border-radius: 8px;
             font-weight: 800;
             text-decoration: none;
-            font-size: 0.95rem;
-            transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+            font-size: 0.92rem;
+            transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
         }
-        .btn:hover { transform: translateY(-2px); }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
         .btn-primary {
-            background: var(--orange);
+            background-color: var(--orange);
             color: #070b12;
             animation: pulseOrange 2.8s infinite;
         }
-        .btn-primary:hover { background: var(--orange-soft); }
+
+        .btn-primary:hover {
+            background-color: var(--orange-soft);
+        }
+
         .btn-ghost {
             border: 1px solid var(--line);
             color: var(--text);
-            background: rgba(255, 255, 255, 0.03);
+            background-color: rgba(255, 255, 255, 0.03);
         }
-        .btn-ghost:hover { border-color: var(--cyan); }
 
-        /* --- SECTION 4 APPROCHES --- */
-        section.approaches {
+        .btn-ghost:hover {
+            border-color: var(--cyan);
+        }
+
+        /* --- 4 APPROCHES --- */
+        .approaches {
             position: relative;
-            padding: 88px 0;
+            padding: 80px 0;
             overflow: hidden;
         }
+
         .approaches-bg {
             position: absolute;
             inset: -24px;
@@ -154,22 +167,25 @@
             background-size: cover;
             background-position: center;
             filter: blur(12px);
-            opacity: 0.10;
+            opacity: 0.1;
             z-index: 0;
         }
+
         .section-head {
             text-align: center;
-            margin-bottom: 48px;
+            margin-bottom: 44px;
         }
+
         .section-head h2 {
-            font-size: 2.1rem;
+            font-size: 2.05rem;
             font-weight: 900;
             letter-spacing: -0.025em;
             margin-bottom: 10px;
         }
+
         .section-head p {
             color: var(--muted);
-            font-size: 1rem;
+            font-size: 0.98rem;
             max-width: 660px;
             margin: 0 auto;
         }
@@ -180,30 +196,34 @@
             gap: 20px;
             align-items: stretch;
         }
+
         @media (max-width: 1120px) {
             .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         }
+
         @media (max-width: 640px) {
             .grid-4 { grid-template-columns: 1fr; }
         }
 
         .card {
-            background: rgba(15, 22, 35, 0.92);
+            background-color: rgba(15, 22, 35, 0.92);
             border: 1px solid var(--line);
             border-radius: 14px;
-            padding: 26px 22px;
+            padding: 24px 20px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            gap: 22px;
+            gap: 20px;
             text-align: left;
-            transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+            transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
         }
+
         .card:hover {
             transform: translateY(-4px);
-            background: var(--surface-hover);
+            background-color: var(--surface-hover);
             border-color: rgba(255, 107, 26, 0.65);
         }
+
         .step {
             font-size: 0.75rem;
             font-weight: 800;
@@ -211,49 +231,50 @@
             color: var(--orange);
             margin-bottom: 8px;
         }
+
         .card h3 {
-            font-size: 1.18rem;
-            font-weight: 850;
+            font-size: 1.15rem;
+            font-weight: 800;
             line-height: 1.28;
-            margin-bottom: 18px;
-            color: #fff;
+            margin-bottom: 16px;
+            color: var(--text);
         }
 
-        /* Liste épurée des cartes */
         .card-list {
             list-style: none;
             display: flex;
             flex-direction: column;
             gap: 10px;
         }
+
         .card-list li {
             position: relative;
             padding-left: 14px;
-            font-size: 0.89rem;
-            line-height: 1.48;
+            font-size: 0.88rem;
+            line-height: 1.45;
             color: var(--text-soft);
         }
+
         .card-list li::before {
             content: "";
             position: absolute;
             left: 0;
-            top: 0.58em;
+            top: 0.56em;
             width: 5px;
             height: 5px;
             border-radius: 50%;
-            background: var(--muted);
+            background-color: var(--muted);
         }
 
-        /* Classe Highlight pour faire ressortir un point clé dans une carte */
         .card-list li.highlight {
-            background: var(--orange-tint);
+            background-color: var(--orange-tint);
             border-left: 2px solid var(--orange);
             border-radius: 0 8px 8px 0;
             padding: 8px 10px 8px 12px;
-            margin-left: -2px;
-            color: #fff;
+            color: var(--text);
             font-weight: 600;
         }
+
         .card-list li.highlight::before {
             display: none;
         }
@@ -263,152 +284,167 @@
             padding-top: 14px;
             display: flex;
             flex-direction: column;
-            gap: 8px;
+            gap: 6px;
         }
+
         .card-meta {
-            font-size: 0.86rem;
+            font-size: 0.85rem;
             color: var(--orange-soft);
             font-weight: 800;
         }
+
         .card-link {
             font-size: 0.82rem;
             color: var(--muted);
             text-decoration: none;
             font-weight: 600;
-            transition: color 0.2s ease;
         }
-        .card-link:hover { color: var(--cyan); }
 
-        /* --- SECTION DETAIL DE L'OFFRE (4 PILIERS) --- */
-        section.offer-details {
-            padding: 88px 0;
+        .card-link:hover {
+            color: var(--cyan);
+        }
+
+        /* --- DÉTAIL DES 4 PILIERS --- */
+        .offer-details {
+            padding: 84px 0;
             border-top: 1px solid var(--line);
             background: linear-gradient(180deg, #070b12 0%, #0a101b 100%);
         }
+
         .pillars-stack {
             display: flex;
             flex-direction: column;
-            gap: 28px;
+            gap: 24px;
         }
+
         .pillar-block {
-            background: var(--surface);
+            background-color: var(--surface);
             border: 1px solid var(--line);
             border-radius: 16px;
-            padding: 32px;
+            padding: 30px;
             display: grid;
             grid-template-columns: 1.05fr 1.35fr;
-            gap: 32px;
+            gap: 28px;
             align-items: start;
         }
+
         @media (max-width: 900px) {
-            .pillar-block { grid-template-columns: 1fr; padding: 24px; }
+            .pillar-block { grid-template-columns: 1fr; padding: 22px; }
         }
+
         .pillar-tag {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 0.76rem;
+            display: inline-block;
+            font-size: 0.75rem;
             font-weight: 800;
             text-transform: uppercase;
             letter-spacing: 0.1em;
             color: var(--orange-soft);
             margin-bottom: 10px;
         }
+
         .pillar-left h3 {
-            font-size: 1.45rem;
+            font-size: 1.4rem;
             font-weight: 900;
-            line-height: 1.22;
-            margin-bottom: 16px;
-            color: #fff;
+            line-height: 1.24;
+            margin-bottom: 14px;
+            color: var(--text);
         }
+
         .pillar-promise {
-            background: rgba(255, 255, 255, 0.03);
+            background-color: rgba(255, 255, 255, 0.03);
             border-left: 3px solid var(--cyan);
-            padding: 14px 16px;
+            padding: 12px 16px;
             border-radius: 0 10px 10px 0;
-            font-size: 0.94rem;
+            font-size: 0.92rem;
             color: var(--text-soft);
             font-style: italic;
-            margin-bottom: 20px;
+            margin-bottom: 18px;
         }
+
         .pillar-specs {
             display: flex;
             flex-wrap: wrap;
             gap: 10px;
         }
+
         .spec-pill {
-            font-size: 0.82rem;
+            font-size: 0.8rem;
             font-weight: 700;
             padding: 6px 12px;
             border-radius: 6px;
-            background: rgba(255, 107, 26, 0.12);
+            background-color: var(--orange-tint);
             color: var(--orange-soft);
             border: 1px solid rgba(255, 107, 26, 0.25);
         }
 
         .pillar-right h4 {
-            font-size: 0.82rem;
+            font-size: 0.8rem;
             text-transform: uppercase;
             letter-spacing: 0.1em;
             color: var(--muted);
             margin-bottom: 14px;
         }
+
         .deliverables-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 14px;
         }
+
         @media (max-width: 600px) {
             .deliverables-grid { grid-template-columns: 1fr; }
         }
+
         .deliv-item {
-            background: rgba(7, 11, 18, 0.65);
+            background-color: rgba(7, 11, 18, 0.65);
             border: 1px solid var(--line);
             border-radius: 10px;
             padding: 14px 16px;
         }
+
         .deliv-item strong {
             display: block;
-            font-size: 0.92rem;
-            color: #fff;
+            font-size: 0.9rem;
+            color: var(--text);
             margin-bottom: 4px;
         }
+
         .deliv-item span {
-            font-size: 0.84rem;
+            font-size: 0.83rem;
             color: var(--muted);
             line-height: 1.45;
             display: block;
         }
 
-        /* Bandeau posture neutre */
         .neutrality-banner {
-            margin-top: 36px;
-            padding: 22px 26px;
+            margin-top: 32px;
+            padding: 20px 24px;
             border-radius: 12px;
             border: 1px solid rgba(56, 189, 248, 0.25);
-            background: rgba(56, 189, 248, 0.05);
+            background-color: rgba(56, 189, 248, 0.05);
             display: flex;
             flex-wrap: wrap;
             align-items: center;
             justify-content: space-between;
             gap: 16px;
         }
+
         .neutrality-banner p {
-            font-size: 0.94rem;
+            font-size: 0.92rem;
             color: var(--text-soft);
             max-width: 820px;
         }
-        .neutrality-banner strong { color: #fff; }
 
-        /* --- CLOSING --- */
-        section.closing {
+        /* --- CLOSING & FOOTER --- */
+        .closing {
             position: relative;
-            padding: 80px 0;
+            padding: 76px 0;
             border-top: 1px solid var(--line);
-            background: #0c121e;
+            background-color: #0c121e;
             text-align: center;
             overflow: hidden;
         }
+
         .closing-bg {
             position: absolute;
             inset: -24px;
@@ -419,18 +455,19 @@
             opacity: 0.12;
             z-index: 0;
         }
+
         .closing h2 {
-            font-size: 1.9rem;
+            font-size: 1.85rem;
             font-weight: 900;
-            margin: 0 auto 24px;
+            margin: 0 auto 22px;
             max-width: 780px;
         }
 
         footer {
-            padding: 28px 0;
+            padding: 26px 0;
             border-top: 1px solid var(--line);
             color: var(--muted);
-            font-size: 0.85rem;
+            font-size: 0.84rem;
             text-align: center;
         }
     </style>
@@ -441,14 +478,12 @@
     <div class="hero-bg"></div>
     <div class="hero-overlay"></div>
     <div class="container">
-        <span class="eyebrow anim-up">Bordeaux &amp; Gironde • Tiers de confiance indépendant</span>
-        <h1 class="anim-up">
-            Construisons votre système d'information pour dérisquer et accélérer votre croissance
-        </h1>
-        <p class="hero-sub anim-up delay-1">
+        <span class="eyebrow">Bordeaux &amp; Gironde • Tiers de confiance indépendant</span>
+        <h1>Construisons votre système d'information pour dérisquer et accélérer votre croissance</h1>
+        <p class="hero-sub">
             Nous prenons la responsabilité de votre direction des systèmes d'information et alignons l'informatique sur vos objectifs business grâce à une ingénierie centrée sur la création de valeur.
         </p>
-        <div class="actions anim-up delay-2">
+        <div class="actions">
             <a href="#approches" class="btn btn-primary">Explorer les quatre approches</a>
             <a href="#detail-offres" class="btn btn-ghost">Voir le détail des prestations</a>
         </div>
@@ -464,7 +499,6 @@
         </div>
 
         <div class="grid-4">
-            <!-- CARTE 01 -->
             <article class="card">
                 <div>
                     <div class="step">01</div>
@@ -482,7 +516,6 @@
                 </div>
             </article>
 
-            <!-- CARTE 02 -->
             <article class="card">
                 <div>
                     <div class="step">02</div>
@@ -500,7 +533,6 @@
                 </div>
             </article>
 
-            <!-- CARTE 03 -->
             <article class="card">
                 <div>
                     <div class="step">03</div>
@@ -518,7 +550,6 @@
                 </div>
             </article>
 
-            <!-- CARTE 04 -->
             <article class="card">
                 <div>
                     <div class="step">04</div>
@@ -539,7 +570,6 @@
     </div>
 </section>
 
-<!-- SECTION DETAIL DES 4 PILIERS -->
 <section id="detail-offres" class="offer-details">
     <div class="container">
         <div class="section-head">
@@ -548,8 +578,6 @@
         </div>
 
         <div class="pillars-stack">
-
-            <!-- DETAIL PILIER 1 -->
             <div id="offre-1" class="pillar-block">
                 <div class="pillar-left">
                     <span class="pillar-tag">Pilier 01 • Porte d'entrée</span>
@@ -585,7 +613,6 @@
                 </div>
             </div>
 
-            <!-- DETAIL PILIER 2 -->
             <div id="offre-2" class="pillar-block">
                 <div class="pillar-left">
                     <span class="pillar-tag">Pilier 02 • Mode Projet</span>
@@ -621,7 +648,6 @@
                 </div>
             </div>
 
-            <!-- DETAIL PILIER 3 -->
             <div id="offre-3" class="pillar-block">
                 <div class="pillar-left">
                     <span class="pillar-tag">Pilier 03 • Récurrent</span>
@@ -657,7 +683,6 @@
                 </div>
             </div>
 
-            <!-- DETAIL PILIER 4 -->
             <div id="offre-4" class="pillar-block">
                 <div class="pillar-left">
                     <span class="pillar-tag">Pilier 04 • Renfort Critique</span>
@@ -692,7 +717,6 @@
                     </div>
                 </div>
             </div>
-
         </div>
 
         <div class="neutrality-banner">
