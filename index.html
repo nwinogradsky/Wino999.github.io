@@ -1,171 +1,334 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Dashlean - Studio Digital, Experts en Développement Web et Solutions Numériques</title>
-    <meta name="description" content="Dashlean, votre partenaire digital pour la création de sites web, applications et stratégies digitales. Studio de développement expert avec approche lean et budgets optimisés." />
-    <meta name="keywords" content="développement web, studio digital, création site internet, experts numérique, agence web, MVP, solutions digitales, développement agile" />
-    <meta name="robots" content="index, follow" />
-    <meta property="og:title" content="Dashlean - Studio Digital, Experts en Développement Web" />
-    <meta property="og:description" content="Studio digital spécialisé dans le développement web, stratégies digitales et solutions numériques sur mesure avec une approche lean." />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://dashlean.com/" />
-    <link rel="canonical" href="https://dashlean.com/" />
-    <link rel="stylesheet" href="style.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Direction SI Externalisée & Augmentée | Bordeaux & Gironde</title>
+    <style>
+        :root {
+            --primary: #0f2942;
+            --accent: #e67e22;
+            --accent-light: #fdf2e9;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text: #1e293b;
+            --muted: #64748b;
+            --border: #e2e8f0;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
 
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-J6PJQ37KVV"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag() { dataLayer.push(arguments); }
-        gtag('js', new Date());
-        gtag('config', 'G-J6PJQ37KVV');
-    </script>
+        /* Hero */
+        header {
+            background: linear-gradient(135deg, #0b1f33 0%, #163a5f 100%);
+            color: #fff;
+            padding: 72px 0 80px;
+        }
+        .badge {
+            display: inline-block;
+            background: rgba(230, 126, 34, 0.2);
+            border: 1px solid var(--accent);
+            color: #f39c12;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+        h1 {
+            font-size: 2.6rem;
+            line-height: 1.2;
+            max-width: 820px;
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+        .hero-sub {
+            font-size: 1.15rem;
+            color: #cbd5e1;
+            max-width: 720px;
+            margin-bottom: 32px;
+        }
+        .cta-group { display: flex; gap: 16px; flex-wrap: wrap; }
+        .btn-primary {
+            background: var(--accent);
+            color: #fff;
+            padding: 14px 28px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+        }
+        .btn-secondary {
+            background: rgba(255,255,255,0.1);
+            color: #fff;
+            border: 1px solid rgba(255,255,255,0.3);
+            padding: 14px 28px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* Value Strip */
+        .value-strip {
+            background: var(--card);
+            border-bottom: 1px solid var(--border);
+            padding: 28px 0;
+        }
+        .value-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 24px;
+        }
+        .value-item strong { display: block; color: var(--primary); font-size: 1.05rem; margin-bottom: 4px; }
+        .value-item span { color: var(--muted); font-size: 0.92rem; }
+
+        /* Sections */
+        section { padding: 64px 0; }
+        .section-title { font-size: 1.9rem; color: var(--primary); margin-bottom: 12px; font-weight: 800; }
+        .section-desc { color: var(--muted); max-width: 700px; margin-bottom: 40px; font-size: 1.05rem; }
+
+        /* Offers Grid */
+        .offers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+        }
+        .offer-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 4px 12px rgba(15, 41, 66, 0.04);
+        }
+        .offer-card.featured {
+            border: 2px solid var(--accent);
+            position: relative;
+        }
+        .tag {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 8px;
+        }
+        .offer-card h3 { font-size: 1.25rem; color: var(--primary); margin-bottom: 12px; }
+        .promise {
+            background: var(--bg);
+            padding: 12px;
+            border-left: 3px solid var(--accent);
+            font-size: 0.92rem;
+            font-style: italic;
+            margin-bottom: 16px;
+            color: #334155;
+        }
+        .offer-card ul { list-style: none; margin-bottom: 24px; }
+        .offer-card li {
+            font-size: 0.9rem;
+            padding-left: 18px;
+            position: relative;
+            margin-bottom: 8px;
+            color: #475569;
+        }
+        .offer-card li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: bold;
+        }
+        .price-box {
+            border-top: 1px solid var(--border);
+            padding-top: 16px;
+        }
+        .price { font-size: 1.2rem; font-weight: 800; color: var(--primary); }
+        .duration { font-size: 0.85rem; color: var(--muted); }
+
+        /* Engagements */
+        .trust-box {
+            background: var(--primary);
+            color: #fff;
+            border-radius: 16px;
+            padding: 40px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 32px;
+        }
+        .trust-box h4 { color: #f39c12; font-size: 1.1rem; margin-bottom: 8px; }
+        .trust-box p { color: #cbd5e1; font-size: 0.95rem; }
+
+        footer {
+            text-align: center;
+            padding: 40px 24px;
+            color: var(--muted);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--border);
+        }
+        @media print {
+            header { padding: 32px 0; }
+            section { padding: 32px 0; }
+            .btn-primary, .btn-secondary { display: none; }
+        }
+    </style>
 </head>
 <body>
 
-<!-- Screen 1 -->
-<div class="screen active" id="screen1">
-    <img class="logo" src="dashlean-logo.svg" alt="Dashlean Logo - Studio Digital Expert" />
-    <div class="content">
-        <h1 class="section-title">Creative Digital Company</h1>
-        <button class="engine-btn btn" onclick="nextScreen(2)">ENGINE<br />START</button>
+<header>
+    <div class="container">
+        <div class="badge">Bordeaux Métropole &amp; Gironde • PME &amp; ETI</div>
+        <h1>Faites de votre informatique un levier de croissance, de marge et de sérénité.</h1>
+        <p class="hero-sub">
+            Absorbez votre croissance sans recruter systématiquement, automatisez vos processus clés sous contrôle et pilotez vos prestataires en toute indépendance grâce à une Direction SI à temps partagé.
+        </p>
+        <div class="cta-group">
+            <a href="#offres" class="btn-primary">Découvrir les 4 leviers d'action</a>
+            <a href="#contact" class="btn-secondary">Échanger 30 min sur vos opportunités</a>
+        </div>
+    </div>
+</header>
+
+<div class="value-strip">
+    <div class="container value-grid">
+        <div class="value-item">
+            <strong>100 % Indépendant</strong>
+            <span>Zéro revente de matériel ou licences, zéro commission fournisseur.</span>
+        </div>
+        <div class="value-item">
+            <strong>Orienté ROI &amp; Trésorerie</strong>
+            <span>Chaque euro investi est arbitré selon son impact sur votre marge opérationnelle.</span>
+        </div>
+        <div class="value-item">
+            <strong>Pragmatisme Terrain</strong>
+            <span>Immersion auprès de vos équipes avant tout choix d'outil ou d'automatisation.</span>
+        </div>
+        <div class="value-item">
+            <strong>Croissance Sécurisée</strong>
+            <span>Continuité d'activité, conformité NIS2/RGPD et données cloisonnées.</span>
+        </div>
     </div>
 </div>
 
-<!-- Screen 2 -->
-<div class="screen" id="screen2">
-    <img class="logo" src="dashlean-logo.svg" alt="Dashlean Logo" />
-    <div class="content">
-        <div class="title-block">
-            <h2 class="section-title">We are a Network Of</h2>
-            <p class="highlight-big">Digital Experts</p>
-        </div>
-        <div class="services-block">
-            <p class="service-line">We provide <span class="highlight">Digital Strategies</span></p>
-            <p class="service-line highlight">MVP to Scalable Product</p>
-            <p class="service-line highlight">Agile Development</p>
-        </div>
-        <button class="nav-btn btn rect-btn" onclick="nextScreen(3)">NEXT</button>
-    </div>
-</div>
+<section id="offres">
+    <div class="container">
+        <h2 class="section-title">Un accompagnement progressif, du diagnostic au pilotage</h2>
+        <p class="section-desc">
+            Que vous souhaitiez identifier vos gisements de productivité, déployer des automatisations fiables ou déléguer le pilotage de vos prestataires, chaque intervention est cadrée et chiffrée.
+        </p>
 
-<!-- Screen 3 -->
-<div class="screen" id="screen3">
-    <img class="logo" src="dashlean-logo.svg" alt="Dashlean Logo" />
-    <div class="content">
-        <div class="title-block">
-            <h2 class="section-title">W/ our Lean Approach</h2>
-        </div>
-        <div class="services-block">
-            <p class="service-line">We usually work w/</p>
-            <p class="service-line highlight">Smart Budget</p>
-            <p class="service-line">We provide <span class="highlight">Custom made Solution</span></p>
-            <p class="service-line highlight">Fast Execution</p>
-        </div>
-        <button class="nav-btn btn rect-btn" onclick="nextScreen(4)">NEXT</button>
-    </div>
-</div>
-
-<!-- Screen 4 -->
-<div class="screen" id="screen4">
-    <img class="logo" src="dashlean-logo.svg" alt="Dashlean Logo" />
-    <div class="content">
-        <div class="title-block">
-            <h2 class="section-title">Your Ideas Start Here</h2>
-            <p class="highlight-big">To Digital Reality</p>
-            <p class="form-intro">w/ our Technical Excellence & Fast Innovation Teams</p>
-        </div>
-        <form id="contactForm" aria-label="Formulaire de contact">
-            <div class="form-group">
-                <input type="text" id="name" name="name" placeholder="Name" required aria-label="Votre nom" />
+        <div class="offers-grid">
+            <!-- Offre 1 -->
+            <div class="offer-card">
+                <div>
+                    <div class="tag">01 • Porte d'entrée</div>
+                    <h3>Diagnostic 360° Opportunités &amp; Risques</h3>
+                    <div class="promise">"En quelques jours, identifiez vos gains budgétaires immédiats, vos gisements de productivité et sécurisez votre continuité d'activité."</div>
+                    <ul>
+                        <li>Cartographie des flux métiers &amp; gains de temps</li>
+                        <li>Optimisation des contrats (infogérance, licences, télécoms)</li>
+                        <li>Vérification PRA, sauvegardes &amp; conformité NIS2/RGPD</li>
+                        <li>Feuille de route chiffrée à 12 mois présentée au Comex</li>
+                    </ul>
+                </div>
+                <div class="price-box">
+                    <div class="price">3 500 € – 5 500 € HT</div>
+                    <div class="duration">Forfait • Intervention sur 3 à 5 jours</div>
+                </div>
             </div>
-            <div class="form-group">
-                <input type="text" id="company" name="company" placeholder="Company" required aria-label="Votre entreprise" />
-            </div>
-            <div class="form-group">
-                <input type="email" id="email" name="email" placeholder="Email" required aria-label="Votre email" />
-            </div>
-            <div class="form-group">
-                <textarea id="project" name="project" placeholder="Tell us briefly about your project" aria-label="Description de votre projet"></textarea>
-            </div>
-            <button type="submit" class="share-btn btn rect-btn">SHARE W/</button>
-        </form>
-    </div>
-</div>
 
-<!-- Screen 5 -->
-<div class="screen" id="screen5">
-    <img class="logo" src="dashlean-logo.svg" alt="Dashlean Logo" />
-    <div class="content">
-        <div class="title-block">
-            <h2 class="section-title">No Joke, We Work at</h2>
-            <p class="highlight-big">Excellence level</p>
+            <!-- Offre 2 -->
+            <div class="offer-card featured">
+                <div>
+                    <div class="tag">02 • Mode Projet</div>
+                    <h3>Accélérateur Processus, IA &amp; Sur-Mesure</h3>
+                    <div class="promise">"Fluidifiez vos opérations et déployez des automatisations ou outils métiers supervisés pour absorber la croissance sans recruter."</div>
+                    <ul>
+                        <li>Immersion terrain ("Vis ma vie") ADV, finance, logistique</li>
+                        <li>Workflows automatisés (n8n, Make) &amp; briques sur mesure</li>
+                        <li>Supervision temps réel (observabilité &amp; alertes)</li>
+                        <li>Formation des équipes (financement OPCO mobilisable)</li>
+                    </ul>
+                </div>
+                <div class="price-box">
+                    <div class="price">6 000 € – 12 000 € HT</div>
+                    <div class="duration">Mission cadrée • 4 à 8 semaines</div>
+                </div>
+            </div>
+
+            <!-- Offre 3 -->
+            <div class="offer-card">
+                <div>
+                    <div class="tag">03 • Récurrent</div>
+                    <h3>Direction SI Externalisée</h3>
+                    <div class="promise">"Un DSI à vos côtés chaque semaine pour piloter vos prestataires, maîtriser vos coûts et arbitrer vos investissements."</div>
+                    <ul>
+                        <li>Point de pilotage hebdomadaire avec la direction</li>
+                        <li>Négociation &amp; suivi des engagements prestataires (SLA)</li>
+                        <li>Gouvernance cybersécurité, assurance &amp; conformité</li>
+                        <li>Accès à un réseau d'experts métiers complémentaires</li>
+                    </ul>
+                </div>
+                <div class="price-box">
+                    <div class="price">2 200 € – 3 900 € HT / mois</div>
+                    <div class="duration">Engagement 6 à 12 mois • 2 à 4 jours/mois</div>
+                </div>
+            </div>
+
+            <!-- Offre 4 -->
+            <div class="offer-card">
+                <div>
+                    <div class="tag">04 • Transformation Critique</div>
+                    <h3>Mission Commando &amp; Bascule</h3>
+                    <div class="promise">"Sécurisez vos étapes structurantes (changement d'ERP, rachat d'entreprise, refonte) avec un chef d'orchestre dédié."</div>
+                    <ul>
+                        <li>Cahier des charges &amp; choix d'ERP/CRM en toute neutralité</li>
+                        <li>Défense de vos intérêts face aux intégrateurs (AMOA)</li>
+                        <li>Audit IT pré-acquisition (M&amp;A) ou détourage</li>
+                        <li>Pilotage resserré jusqu'à la mise en production</li>
+                    </ul>
+                </div>
+                <div class="price-box">
+                    <div class="price">1 100 € – 1 300 € HT / jour</div>
+                    <div class="duration">Mission dédiée • 3 à 9 mois</div>
+                </div>
+            </div>
         </div>
-        <button class="engine-btn stop-btn btn" onclick="nextScreen(1)">ENGINE<br />STOP</button>
     </div>
-</div>
+</section>
 
-<script>
-    // Form submission to Google Sheets
-    const form = document.getElementById("contactForm");
-    form.addEventListener("submit", function (e) {
-        e.preventDefault();
+<section>
+    <div class="container">
+        <div class="trust-box">
+            <div>
+                <h4>Pourquoi une posture 100 % neutre ?</h4>
+                <p>Vous n'achetez ni licences ni matériel auprès de votre DSI externalisé. Chaque recommandation est dictée uniquement par votre retour sur investissement et votre indépendance opérationnelle.</p>
+            </div>
+            <div>
+                <h4>Comment démarre-t-on ?</h4>
+                <p>Par un échange de 30 minutes sans engagement pour qualifier vos enjeux de croissance, suivi d'un Diagnostic 360° ou d'une immersion terrain ciblée sur un irritant métier.</p>
+            </div>
+            <div>
+                <h4>Ancrage Bordeaux &amp; Gironde</h4>
+                <p>Présence physique sur site pour observer le réel de vos équipes (ateliers, entrepôts, bureaux) et dialoguer directement avec vos décideurs.</p>
+            </div>
+        </div>
+    </div>
+</section>
 
-        const data = {
-            name: form.name.value,
-            company: form.company.value,
-            email: form.email.value,
-            project: form.project.value
-        };
+<footer id="contact">
+    <div class="container">
+        <p><strong>Nicolas Winogradsky</strong> — Direction des Systèmes d'Information Externalisée • Bordeaux &amp; Gironde</p>
+        <p style="margin-top:8px;">n.winogradsky@gmail.com • 06 63 65 18 90</p>
+    </div>
+</footer>
 
-        fetch("https://script.google.com/macros/s/AKfycbzduZXNpR_LvkZpiHHF-uZPk-Dtd87mpZ3KNQjGPX98ysJ4mNvYBbb8ctY8OMM_yS1X/exec", {
-            method: "POST",
-            body: JSON.stringify(data)
-        })
-            .then(res => {
-                if (res.ok) {
-                    form.reset();
-                    nextScreen(5);
-                } else {
-                    alert("Erreur lors de l'envoi.");
-                }
-            });
-    });
-
-    // Navigation logique entre les écrans
-    function nextScreen(screenNumber) {
-        const currentScreen = document.querySelector('.screen.active');
-        currentScreen.classList.add('exit');
-
-        setTimeout(() => {
-            document.querySelectorAll('.screen').forEach(screen => {
-                screen.classList.remove('active', 'exit');
-            });
-
-            const nextScreen = document.getElementById('screen' + screenNumber);
-            nextScreen.classList.add('active');
-            nextScreen.classList.add('animate');
-
-            setTimeout(() => {
-                nextScreen.classList.remove('animate');
-            }, 1500);
-
-            if (typeof gtag === 'function') {
-                gtag('event', 'screen_view', {
-                    'screen_name': 'Screen ' + screenNumber
-                });
-            }
-        }, 600);
-    }
-
-    document.addEventListener('DOMContentLoaded', function () {
-        document.getElementById('screen1').classList.add('animate');
-        setTimeout(() => {
-            document.getElementById('screen1').classList.remove('animate');
-        }, 1500);
-    });
-</script>
 </body>
 </html>
