@@ -347,8 +347,8 @@
             <div class="quick-presets">
                 <div class="quick-label">1. Type de besoin</div>
                 <div class="chips" id="needChips">
-                    <button type="button" class="chip" data-need="audit">Audit & Diagnostic SI</button>
-                    <button type="button" class="chip" data-need="accel">Automatisation & IA</button>
+                    <button type="button" class="chip" data-need="audit">Diagnostic 360° SI</button>
+                    <button type="button" class="chip" data-need="accel">Mode Projet (IA / Auto / Sur Mesure)</button>
                     <button type="button" class="chip" data-need="dsi">Direction SI Externalisée</button>
                     <button type="button" class="chip" data-need="commando">Mission Commando</button>
                 </div>
@@ -373,11 +373,12 @@
 
         <aside class="estimate-card">
             <span class="est-badge">Estimation indicative</span>
-            <h2 class="est-title" id="estTitle">Pilier 01 — Diagnostic 360°</h2>
-            <div class="est-price" id="estPrice">3 500 € – 5 500 € HT</div>
+            <h2 class="est-title" id="estTitle">Pilier 01 — Diagnostic 360° SI</h2>
+            <div class="est-price" id="estPrice">3 500 € – 7 500 € HT</div>
 
             <ul class="params-list">
-                <li>Format / Rythme : <strong id="estFormat">3 à 5 jours d'audit</strong></li>
+                <li>Format / Rythme : <strong id="estFormat">3 à 5 jours d'audit (plan d'action sous 5–10 j)</strong></li>
+                <li>Repère périmètre : <strong id="estScope">Diagnostic complet & plan 12 mois</strong></li>
                 <li>Taille structure : <strong id="estSize">Non précisée</strong></li>
                 <li>Contexte saisi : <strong id="estContext">Repère standard</strong></li>
             </ul>
@@ -399,24 +400,28 @@
 <script>
     const OFFERS = {
         audit: {
-            title: "Pilier 01 — Diagnostic 360°",
-            price: "3 500 € – 5 500 € HT",
-            format: "3 à 5 jours d'audit (plan d'action sous 5–10 j)"
+            title: "Pilier 01 — Diagnostic 360° SI",
+            price: "3 500 € – 7 500 € HT",
+            format: "3 à 5 jours d'audit (plan d'action sous 5–10 j)",
+            scope: "Audit risques, prestataires, flux & roadmap 12 mois"
         },
         accel: {
-            title: "Pilier 02 — Accélérateur IA & Métiers",
-            price: "6 000 € – 12 000 € HT",
-            format: "4 à 8 semaines (part OPCO possible)"
+            title: "Pilier 02 — Mode Projet (IA, Auto & Sur Mesure)",
+            price: "6 000 € – 55 000+ € HT",
+            format: "4 à 12+ semaines (part OPCO possible sur formation)",
+            scope: "6–15 k€ sprint/auto • 15–35 k€ brique/portail • 35–55 k€+ sur mesure"
         },
         dsi: {
             title: "Pilier 03 — Direction SI Externalisée",
             price: "1 800 € – 3 800 € HT / mois",
-            format: "Rituel hebdo + 1 à 2 j/mois sur site"
+            format: "Rituel hebdo + 1 à 2 j/mois sur site",
+            scope: "Pilotage MSP/contrats, cyber/conformité & Comex"
         },
         commando: {
             title: "Pilier 04 — Mission Commando",
             price: "TJM 950 € – 1 100 € HT",
-            format: "Temps dédié 3 à 9 mois (forfait ou régie)"
+            format: "Temps dédié 3 à 9 mois (forfait ou régie)",
+            scope: "Bascule ERP/CRM, M&A, crise ou reprise en main"
         }
     };
 
@@ -451,6 +456,7 @@
         document.getElementById("estTitle").textContent = offer.title;
         document.getElementById("estPrice").textContent = offer.price;
         document.getElementById("estFormat").textContent = offer.format;
+        document.getElementById("estScope").textContent = offer.scope;
         document.getElementById("estSize").textContent = state.size;
         document.getElementById("estContext").textContent = state.notes.length
             ? state.notes.join(" • ")
@@ -478,7 +484,7 @@
         renderCard();
         if (fromUser) {
             pushBubble(`Structure : ${size}`, "user");
-            pushBubble("C'est noté. Ajoutez une contrainte clé (ex. dette technique, migration, urgence) ou validez en 30 min.", "bot");
+            pushBubble("C'est noté. Ajoutez une contrainte clé (ex. brique sur mesure, dette technique, migration, urgence) ou validez en 30 min.", "bot");
         }
     }
 

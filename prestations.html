@@ -163,8 +163,34 @@
             font-style: italic;
             border-left: 3px solid var(--accent);
             padding-left: 14px;
-            margin-bottom: 24px;
+            margin-bottom: 20px;
             font-size: 0.98rem;
+        }
+
+        .tiers-strip {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+
+        .tier-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 12px 14px;
+            font-size: 0.85rem;
+        }
+
+        .tier-box strong {
+            display: block;
+            color: #ffb085;
+            font-size: 0.9rem;
+            margin-bottom: 3px;
+        }
+
+        .tier-box span {
+            color: var(--muted);
         }
 
         .deliv-title {
@@ -269,7 +295,7 @@
         }
 
         @media (max-width: 960px) {
-            .deliv-grid { grid-template-columns: 1fr; }
+            .tiers-strip, .deliv-grid { grid-template-columns: 1fr; }
             nav a:not(.btn-sm) { display: none; }
         }
     </style>
@@ -339,33 +365,47 @@
         <div class="pillar-top">
             <div>
                 <div class="pillar-badge">Pilier 02 • Mode Projet</div>
-                <h2>Accélérateur de performance</h2>
+                <h2>Mode Projet : Automatisation, IA & Logiciel Sur Mesure</h2>
             </div>
             <div class="meta-pills">
-                <span class="meta-pill">Mission 4 à 8 semaines</span>
-                <span class="meta-pill price">6 000 € – 12 000 € HT (part OPCO possible)</span>
+                <span class="meta-pill">4 à 12+ semaines selon ampleur</span>
+                <span class="meta-pill price">6 000 € – 55 000+ € HT</span>
             </div>
         </div>
         <p class="quote-line">
-            « Fluidifiez vos parcours métiers, automatisez vos tâches répétitives ou déployez des outils sur mesure sous haute surveillance pour absorber votre croissance sans recruter. »
+            « Fluidifiez vos parcours métiers, automatisez vos tâches répétitives ou déployez des briques logicielles sur mesure sous haute surveillance pour absorber votre croissance sans recruter. »
         </p>
+        <div class="tiers-strip">
+            <div class="tier-box">
+                <strong>6 000 € – 15 000 € HT</strong>
+                <span>Cadrage & automatisation ciblée (4–6 sem.)</span>
+            </div>
+            <div class="tier-box">
+                <strong>15 000 € – 35 000 € HT</strong>
+                <span>Brique métier / portail / intégration (6–12 sem.)</span>
+            </div>
+            <div class="tier-box">
+                <strong>35 000 € – 55 000+ € HT</strong>
+                <span>Produit sur mesure ou reprise de brique critique</span>
+            </div>
+        </div>
         <div class="deliv-title">Ce qui est concrètement livré</div>
         <div class="deliv-grid">
             <div class="deliv-item">
                 <h4>Immersion « Vis ma vie »</h4>
-                <p>Observation terrain (ADV, relation client, finance, logistique) pour simplifier les frictions avant toute automatisation.</p>
+                <p>Observation terrain (ADV, relation client, finance, logistique) pour simplifier les frictions avant toute automatisation ou développement.</p>
             </div>
             <div class="deliv-item">
                 <h4>Gouvernance & Fin du Shadow AI</h4>
-                <p>Sélection des 3 chantiers les plus rentables, charte d'usage IA interne et étanchéité stricte des données de l'entreprise.</p>
+                <p>Sélection des chantiers les plus rentables, charte d'usage IA interne et étanchéité stricte des données de l'entreprise.</p>
             </div>
             <div class="deliv-item">
                 <h4>Auto, IA & Briques Sur Mesure</h4>
-                <p>Flux automatisés, connecteurs API ou portails métiers légers là où l'ERP bloque, avec alertes en temps réel.</p>
+                <p>Flux automatisés, connecteurs API, outils métiers légers ou applications sur mesure là où l'ERP bloque, avec observabilité et alertes en temps réel.</p>
             </div>
             <div class="deliv-item">
                 <h4>Formation finançable OPCO</h4>
-                <p>Montée en compétences opérationnelle des équipes portée via un organisme certifié Qualiopi pour réduire le reste à charge.</p>
+                <p>Montée en compétences opérationnelle des équipes portée via un organisme tiers certifié Qualiopi pour réduire le reste à charge.</p>
             </div>
         </div>
     </article>
