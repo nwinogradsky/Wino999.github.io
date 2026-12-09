@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pulse NWY — Simulation de devis</title>
+    <style>
+        :root {
+            --bg: #070b10;
+            --bg-elevated: #0e151f;
+            --bg-card: #121b27;
+            --border: rgba(255, 255, 255, 0.1);
+            --text: #f3f6fa;
+            --muted: #9aa7b8;
+            --accent: #ff6a1a;
+            --accent-hover: #ff7d38;
+            --accent-soft: rgba(255, 106, 26, 0.14);
+            --ok: #27c07d;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: radial-gradient(circle at 20% 10%, rgba(255, 106, 26, 0.08), transparent 45%),
+            radial-gradient(circle at 80% 25%, rgba(56, 130, 246, 0.08), transparent 45%),
+            var(--bg);
+            color: var(--text);
+            line-height: 1.5;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        header {
+            border-bottom: 1px solid var(--border);
+            background: rgba(7, 11, 16, 0.85);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 20;
+        }
+
+        .nav-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 70px;
+        }
+
+        .brand {
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            font-size: 1.08rem;
+            color: var(--text);
+            text-decoration: none;
+        }
+
+        .brand span { color: var(--accent); }
+
+        nav {
+            display: flex;
+            gap: 26px;
+            align-items: center;
+            font-size: 0.92rem;
+            color: var(--muted);
+        }
+
+        nav a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        nav a:hover, nav a.active { color: var(--text); font-weight: 600; }
+
+        .btn-sm {
+            background: var(--accent);
+            color: #090c10 !important;
+            font-weight: 700;
+            padding: 9px 15px;
+            border-radius: 8px;
+        }
+
+        .page-head {
+            padding: 40px 0 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .eyebrow {
+            font-size: 0.76rem;
+            text-transform: uppercase;
+            letter-spacing: 0.09em;
+            color: #ffb085;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        h1 {
+            font-size: clamp(1.85rem, 3.4vw, 2.55rem);
+            line-height: 1.12;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            font-size: 0.98rem;
+            margin-top: 6px;
+        }
+
+        .sim-layout {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 28px;
+            padding-bottom: 56px;
+            align-items: start;
+        }
+
+        /* Panneau style Padelista : chips rapides + chat guidé */
+        .sim-panel {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 24px;
+        }
+
+        .quick-presets {
+            margin-bottom: 20px;
+        }
+
+        .quick-label {
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+            color: var(--muted);
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .chip {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 8px 12px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            cursor: pointer;
+        }
+
+        .chip:hover, .chip.selected {
+            background: var(--accent-soft);
+            border-color: var(--accent);
+            color: #ffb085;
+            font-weight: 600;
+        }
+
+        .chat-stream {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 16px;
+            min-height: 220px;
+            max-height: 310px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .bubble {
+            padding: 10px 14px;
+            border-radius: 12px;
+            font-size: 0.89rem;
+            max-width: 90%;
+        }
+
+        .bubble.bot {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            align-self: flex-start;
+        }
+
+        .bubble.user {
+            background: var(--accent-soft);
+            border: 1px solid rgba(255, 106, 26, 0.35);
+            align-self: flex-end;
+        }
+
+        .prompt-bar {
+            display: flex;
+            gap: 10px;
+        }
+
+        .prompt-bar input {
+            flex: 1;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 11px 14px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+        }
+
+        .prompt-bar button {
+            background: var(--accent);
+            color: #090c10;
+            border: none;
+            font-weight: 700;
+            padding: 0 18px;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        /* Carte récapitulatif / devis indicatif */
+        .estimate-card {
+            background: var(--bg-elevated);
+            border: 1px solid rgba(255, 106, 26, 0.35);
+            border-radius: 18px;
+            padding: 24px;
+            position: sticky;
+            top: 90px;
+        }
+
+        .est-badge {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--ok);
+            background: rgba(39, 192, 125, 0.12);
+            border: 1px solid rgba(39, 192, 125, 0.3);
+            padding: 4px 10px;
+            border-radius: 999px;
+            margin-bottom: 12px;
+        }
+
+        .est-title {
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+        }
+
+        .est-price {
+            font-size: 1.45rem;
+            font-weight: 800;
+            color: var(--accent);
+            margin-bottom: 16px;
+        }
+
+        .params-list {
+            list-style: none;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            padding: 14px 0;
+            margin-bottom: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            font-size: 0.88rem;
+            color: var(--muted);
+        }
+
+        .params-list strong { color: var(--text); }
+
+        .est-note {
+            font-size: 0.82rem;
+            color: var(--muted);
+            margin-bottom: 18px;
+        }
+
+        .est-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .btn-full-primary {
+            background: var(--accent);
+            color: #090c10;
+            text-decoration: none;
+            text-align: center;
+            padding: 12px 16px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.92rem;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-full-secondary {
+            background: var(--bg-card);
+            color: var(--text);
+            border: 1px solid var(--border);
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.86rem;
+            cursor: pointer;
+        }
+
+        @media (max-width: 900px) {
+            .sim-layout { grid-template-columns: 1fr; }
+            .estimate-card { position: static; }
+            nav a:not(.btn-sm) { display: none; }
+        }
+    </style>
+</head>
+<body>
+<header>
+    <div class="container nav-bar">
+        <a href="index.html" class="brand">PULSE <span>NWY</span></a>
+        <nav>
+            <a href="approches.html">Approches</a>
+            <a href="prestations.html">Prestations</a>
+            <a href="estimation.html" class="active">Estimation</a>
+            <a href="prestations.html#contact" class="btn-sm">Échanger 30 min</a>
+        </nav>
+    </div>
+</header>
+
+<div class="container">
+    <div class="page-head">
+        <div>
+            <div class="eyebrow">Simulateur de cadrage • Bordeaux & Gironde</div>
+            <h1>Simulation de devis en quelques clics</h1>
+            <p class="subtitle">
+                Sélectionnez des repères rapides ou décrivez votre contexte : la fourchette s'adapte en direct.
+            </p>
+        </div>
+    </div>
+
+    <div class="sim-layout">
+        <section class="sim-panel">
+            <div class="quick-presets">
+                <div class="quick-label">1. Type de besoin</div>
+                <div class="chips" id="needChips">
+                    <button type="button" class="chip" data-need="audit">Audit & Diagnostic SI</button>
+                    <button type="button" class="chip" data-need="accel">Automatisation & IA</button>
+                    <button type="button" class="chip" data-need="dsi">Direction SI Externalisée</button>
+                    <button type="button" class="chip" data-need="commando">Mission Commando</button>
+                </div>
+            </div>
+
+            <div class="quick-presets">
+                <div class="quick-label">2. Taille de structure</div>
+                <div class="chips" id="sizeChips">
+                    <button type="button" class="chip" data-size="5 – 30 pers.">5 – 30 pers.</button>
+                    <button type="button" class="chip" data-size="30 – 150 pers.">30 – 150 pers.</button>
+                    <button type="button" class="chip" data-size="150 – 500+ pers.">150 – 500+ pers.</button>
+                </div>
+            </div>
+
+            <div class="chat-stream" id="chatStream"></div>
+
+            <form class="prompt-bar" id="simForm">
+                <input id="simInput" type="text" placeholder="Ajoutez une précision (ERP, prestataire, urgence, budget)..." />
+                <button type="submit">Ajouter</button>
+            </form>
+        </section>
+
+        <aside class="estimate-card">
+            <span class="est-badge">Estimation indicative</span>
+            <h2 class="est-title" id="estTitle">Pilier 01 — Diagnostic 360°</h2>
+            <div class="est-price" id="estPrice">3 500 € – 5 500 € HT</div>
+
+            <ul class="params-list">
+                <li>Format / Rythme : <strong id="estFormat">3 à 5 jours d'audit</strong></li>
+                <li>Taille structure : <strong id="estSize">Non précisée</strong></li>
+                <li>Contexte saisi : <strong id="estContext">Repère standard</strong></li>
+            </ul>
+
+            <p class="est-note">
+                Simulation repère à affiner lors d'un échange de 30 min. Zéro revente de matériel ni commission prestataire.
+            </p>
+
+            <div class="est-actions">
+                <a id="bookLink" href="mailto:contact@pulsenwy.fr?subject=Simulation%20Pulse%20NWY" class="btn-full-primary">
+                    Valider cette piste en 30 min
+                </a>
+                <button type="button" class="btn-full-secondary" onclick="resetSim()">Réinitialiser la simulation</button>
+            </div>
+        </aside>
+    </div>
+</div>
+
+<script>
+    const OFFERS = {
+        audit: {
+            title: "Pilier 01 — Diagnostic 360°",
+            price: "3 500 € – 5 500 € HT",
+            format: "3 à 5 jours d'audit (plan d'action sous 5–10 j)"
+        },
+        accel: {
+            title: "Pilier 02 — Accélérateur IA & Métiers",
+            price: "6 000 € – 12 000 € HT",
+            format: "4 à 8 semaines (part OPCO possible)"
+        },
+        dsi: {
+            title: "Pilier 03 — Direction SI Externalisée",
+            price: "1 800 € – 3 800 € HT / mois",
+            format: "Rituel hebdo + 1 à 2 j/mois sur site"
+        },
+        commando: {
+            title: "Pilier 04 — Mission Commando",
+            price: "TJM 950 € – 1 100 € HT",
+            format: "Temps dédié 3 à 9 mois (forfait ou régie)"
+        }
+    };
+
+    const state = {
+        need: "audit",
+        size: "Non précisée",
+        notes: []
+    };
+
+    const chatStream = document.getElementById("chatStream");
+    const simInput = document.getElementById("simInput");
+
+    function pushBubble(text, sender = "bot") {
+        const div = document.createElement("div");
+        div.className = `bubble ${sender}`;
+        div.textContent = text;
+        chatStream.appendChild(div);
+        chatStream.scrollTop = chatStream.scrollHeight;
+    }
+
+    function syncChips() {
+        document.querySelectorAll("#needChips .chip").forEach((btn) => {
+            btn.classList.toggle("selected", btn.dataset.need === state.need);
+        });
+        document.querySelectorAll("#sizeChips .chip").forEach((btn) => {
+            btn.classList.toggle("selected", btn.dataset.size === state.size);
+        });
+    }
+
+    function renderCard() {
+        const offer = OFFERS[state.need] || OFFERS.audit;
+        document.getElementById("estTitle").textContent = offer.title;
+        document.getElementById("estPrice").textContent = offer.price;
+        document.getElementById("estFormat").textContent = offer.format;
+        document.getElementById("estSize").textContent = state.size;
+        document.getElementById("estContext").textContent = state.notes.length
+            ? state.notes.join(" • ")
+            : "Repère standard";
+
+        const summary = `Simulation Pulse NWY - ${offer.title} (${offer.price}) | Taille: ${state.size} | Notes: ${state.notes.join(" / ") || "aucune"}`;
+        document.getElementById("bookLink").href =
+            `mailto:contact@pulsenwy.fr?subject=${encodeURIComponent(offer.title)}&body=${encodeURIComponent(summary)}`;
+    }
+
+    function selectNeed(need, fromUser = true) {
+        if (!OFFERS[need]) return;
+        state.need = need;
+        syncChips();
+        renderCard();
+        if (fromUser) {
+            pushBubble(OFFERS[need].title, "user");
+            pushBubble(`Fourchette repère mise à jour : ${OFFERS[need].price}. Précisez la taille d'équipe ou votre contexte.`, "bot");
+        }
+    }
+
+    function selectSize(size, fromUser = true) {
+        state.size = size;
+        syncChips();
+        renderCard();
+        if (fromUser) {
+            pushBubble(`Structure : ${size}`, "user");
+            pushBubble("C'est noté. Ajoutez une contrainte clé (ex. dette technique, migration, urgence) ou validez en 30 min.", "bot");
+        }
+    }
+
+    function resetSim() {
+        state.need = "audit";
+        state.size = "Non précisée";
+        state.notes = [];
+        chatStream.innerHTML = "";
+        pushBubble("Simulation réinitialisée. Choisissez un besoin ou saisissez votre contexte.", "bot");
+        syncChips();
+        renderCard();
+    }
+
+    document.querySelectorAll("#needChips .chip").forEach((btn) => {
+        btn.addEventListener("click", () => selectNeed(btn.dataset.need, true));
+    });
+
+    document.querySelectorAll("#sizeChips .chip").forEach((btn) => {
+        btn.addEventListener("click", () => selectSize(btn.dataset.size, true));
+    });
+
+    document.getElementById("simForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const val = simInput.value.trim();
+        if (!val) return;
+        state.notes.push(val);
+        simInput.value = "";
+        pushBubble(val, "user");
+        pushBubble("Élément ajouté à votre récapitulatif de cadrage.", "bot");
+        renderCard();
+    });
+
+    // Initialisation depuis les paramètres éventuels transmis par index.html
+    const params = new URLSearchParams(window.location.search);
+    const initialNeed = params.get("need");
+    const initialPrompt = params.get("prompt");
+
+    pushBubble("Bienvenue sur la simulation de devis. Affinez votre besoin en cliquant ou en écrivant.", "bot");
+    if (initialNeed && OFFERS[initialNeed]) {
+        selectNeed(initialNeed, false);
+        pushBubble(`Point de départ sélectionné : ${OFFERS[initialNeed].title}.`, "bot");
+    }
+    if (initialPrompt) {
+        state.notes.push(initialPrompt);
+        pushBubble(initialPrompt, "user");
+        pushBubble("Contexte repris depuis l'accueil. Vous pouvez compléter avec les boutons ci-dessus.", "bot");
+    }
+    syncChips();
+    renderCard();
+</script>
+</body>
+</html>

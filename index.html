@@ -3,744 +3,375 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Pulse NWY — Direction SI Externalisée &amp; Ingénierie</title>
+    <title>Pulse NWY — Direction SI Externalisée & Ingénierie</title>
     <style>
         :root {
-            --bg: #070b12;
-            --surface: #0f1623;
-            --surface-hover: #152033;
-            --text: #f8fafc;
-            --text-soft: #cbd5e1;
-            --muted: #94a3b8;
-            --line: rgba(255, 255, 255, 0.11);
-            --orange: #ff6b1a;
-            --orange-soft: #ff8c4b;
-            --orange-tint: rgba(255, 107, 26, 0.12);
-            --cyan: #38bdf8;
+            --bg: #070b10;
+            --bg-elevated: #0e151f;
+            --bg-card: #121b27;
+            --border: rgba(255, 255, 255, 0.1);
+            --text: #f3f6fa;
+            --muted: #9aa7b8;
+            --accent: #ff6a1a;
+            --accent-hover: #ff7d38;
+            --accent-soft: rgba(255, 106, 26, 0.14);
+            --ok: #27c07d;
         }
 
-        *, *::before, *::after {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
 
         body {
-            font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            background-color: var(--bg);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: radial-gradient(circle at 15% 15%, rgba(255, 106, 26, 0.08), transparent 45%),
+            radial-gradient(circle at 85% 25%, rgba(56, 130, 246, 0.08), transparent 45%),
+            var(--bg);
             color: var(--text);
-            line-height: 1.55;
-            overflow-x: hidden;
+            line-height: 1.5;
+            min-height: 100vh;
+        }
+
+        .page-shell {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
         }
 
         .container {
-            max-width: 1240px;
+            max-width: 1180px;
+            width: 100%;
             margin: 0 auto;
             padding: 0 24px;
-            position: relative;
-            z-index: 2;
         }
 
-        @keyframes pulseOrange {
-            0%, 100% { box-shadow: 0 0 0 0 rgba(255, 107, 26, 0.35); }
-            50% { box-shadow: 0 0 0 10px rgba(255, 107, 26, 0); }
+        header {
+            border-bottom: 1px solid var(--border);
+            background: rgba(7, 11, 16, 0.85);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 20;
         }
 
-        /* --- HERO (CALIBRÉ LIGNE DE FLOTTAISON) --- */
-        .hero {
-            position: relative;
-            min-height: 78vh;
-            max-height: 820px;
+        .nav-bar {
             display: flex;
             align-items: center;
-            text-align: center;
-            padding: 44px 0;
-            border-bottom: 1px solid var(--line);
-            overflow: hidden;
-        }
-
-        .hero-bg {
-            position: absolute;
-            inset: -24px;
-            background-image: url("https://images.presentationgo.com/2025/05/night-runner-motion-blur.jpg");
-            background-size: cover;
-            background-position: center;
-            filter: blur(11px) contrast(1.08);
-            opacity: 0.22;
-            z-index: 0;
-        }
-
-        .hero-overlay {
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(180deg, rgba(7, 11, 18, 0.72) 0%, rgba(7, 11, 18, 0.96) 100%);
-            z-index: 1;
-        }
-
-        .eyebrow {
-            display: inline-block;
-            font-size: 0.75rem;
-            font-weight: 800;
-            letter-spacing: 0.14em;
-            text-transform: uppercase;
-            color: var(--cyan);
-            margin-bottom: 14px;
-            padding: 5px 12px;
-            border: 1px solid rgba(56, 189, 248, 0.3);
-            border-radius: 999px;
-            background: rgba(56, 189, 248, 0.07);
-        }
-
-        .hero h1 {
-            font-size: clamp(2rem, 3.8vw, 3.15rem);
-            font-weight: 900;
-            line-height: 1.12;
-            letter-spacing: -0.03em;
-            max-width: 940px;
-            margin: 0 auto 16px;
-            color: var(--orange-soft);
-        }
-
-        .hero-sub {
-            font-size: clamp(1rem, 1.3vw, 1.12rem);
-            color: var(--text-soft);
-            max-width: 760px;
-            margin: 0 auto 24px;
-        }
-
-        .actions {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 12px;
-        }
-
-        .btn {
-            display: inline-block;
-            padding: 12px 22px;
-            border-radius: 8px;
-            font-weight: 800;
-            text-decoration: none;
-            font-size: 0.92rem;
-            transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
-        }
-
-        .btn:hover {
-            transform: translateY(-2px);
-        }
-
-        .btn-primary {
-            background-color: var(--orange);
-            color: #070b12;
-            animation: pulseOrange 2.8s infinite;
-        }
-
-        .btn-primary:hover {
-            background-color: var(--orange-soft);
-        }
-
-        .btn-ghost {
-            border: 1px solid var(--line);
-            color: var(--text);
-            background-color: rgba(255, 255, 255, 0.03);
-        }
-
-        .btn-ghost:hover {
-            border-color: var(--cyan);
-        }
-
-        /* --- 4 APPROCHES --- */
-        .approaches {
-            position: relative;
-            padding: 80px 0;
-            overflow: hidden;
-        }
-
-        .approaches-bg {
-            position: absolute;
-            inset: -24px;
-            background-image: url("https://squashmad.com/wp-content/uploads/2022/06/87EEF5B4-3F14-47BD-99AF-E34977890ED7_1_201_a.jpeg");
-            background-size: cover;
-            background-position: center;
-            filter: blur(12px);
-            opacity: 0.1;
-            z-index: 0;
-        }
-
-        .section-head {
-            text-align: center;
-            margin-bottom: 44px;
-        }
-
-        .section-head h2 {
-            font-size: 2.05rem;
-            font-weight: 900;
-            letter-spacing: -0.025em;
-            margin-bottom: 10px;
-        }
-
-        .section-head p {
-            color: var(--muted);
-            font-size: 0.98rem;
-            max-width: 660px;
-            margin: 0 auto;
-        }
-
-        .grid-4 {
-            display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 20px;
-            align-items: stretch;
-        }
-
-        @media (max-width: 1120px) {
-            .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-        }
-
-        @media (max-width: 640px) {
-            .grid-4 { grid-template-columns: 1fr; }
-        }
-
-        .card {
-            background-color: rgba(15, 22, 35, 0.92);
-            border: 1px solid var(--line);
-            border-radius: 14px;
-            padding: 24px 20px;
-            display: flex;
-            flex-direction: column;
             justify-content: space-between;
-            gap: 20px;
-            text-align: left;
-            transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+            height: 70px;
         }
 
-        .card:hover {
-            transform: translateY(-4px);
-            background-color: var(--surface-hover);
-            border-color: rgba(255, 107, 26, 0.65);
-        }
-
-        .step {
-            font-size: 0.75rem;
+        .brand {
             font-weight: 800;
-            letter-spacing: 0.14em;
-            color: var(--orange);
-            margin-bottom: 8px;
-        }
-
-        .card h3 {
-            font-size: 1.15rem;
-            font-weight: 800;
-            line-height: 1.28;
-            margin-bottom: 16px;
+            letter-spacing: 0.04em;
+            font-size: 1.08rem;
             color: var(--text);
-        }
-
-        .card-list {
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .card-list li {
-            position: relative;
-            padding-left: 14px;
-            font-size: 0.88rem;
-            line-height: 1.45;
-            color: var(--text-soft);
-        }
-
-        .card-list li::before {
-            content: "";
-            position: absolute;
-            left: 0;
-            top: 0.56em;
-            width: 5px;
-            height: 5px;
-            border-radius: 50%;
-            background-color: var(--muted);
-        }
-
-        .card-list li.highlight {
-            background-color: var(--orange-tint);
-            border-left: 2px solid var(--orange);
-            border-radius: 0 8px 8px 0;
-            padding: 8px 10px 8px 12px;
-            color: var(--text);
-            font-weight: 600;
-        }
-
-        .card-list li.highlight::before {
-            display: none;
-        }
-
-        .card-footer {
-            border-top: 1px solid var(--line);
-            padding-top: 14px;
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-        }
-
-        .card-meta {
-            font-size: 0.85rem;
-            color: var(--orange-soft);
-            font-weight: 800;
-        }
-
-        .card-link {
-            font-size: 0.82rem;
-            color: var(--muted);
             text-decoration: none;
-            font-weight: 600;
         }
 
-        .card-link:hover {
-            color: var(--cyan);
-        }
+        .brand span { color: var(--accent); }
 
-        /* --- DÉTAIL DES 4 PILIERS --- */
-        .offer-details {
-            padding: 84px 0;
-            border-top: 1px solid var(--line);
-            background: linear-gradient(180deg, #070b12 0%, #0a101b 100%);
-        }
-
-        .pillars-stack {
+        nav {
             display: flex;
-            flex-direction: column;
-            gap: 24px;
+            gap: 26px;
+            align-items: center;
+            font-size: 0.92rem;
+            color: var(--muted);
         }
 
-        .pillar-block {
-            background-color: var(--surface);
-            border: 1px solid var(--line);
-            border-radius: 16px;
-            padding: 30px;
+        nav a {
+            color: inherit;
+            text-decoration: none;
+            transition: color 0.15s ease;
+        }
+
+        nav a:hover, nav a.active { color: var(--text); font-weight: 600; }
+
+        .btn-sm {
+            background: var(--accent);
+            color: #090c10 !important;
+            font-weight: 700;
+            padding: 9px 15px;
+            border-radius: 8px;
+        }
+
+        .btn-sm:hover { background: var(--accent-hover); }
+
+        main {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            padding: 28px 0;
+        }
+
+        .hero {
             display: grid;
-            grid-template-columns: 1.05fr 1.35fr;
-            gap: 28px;
-            align-items: start;
+            grid-template-columns: 1.12fr 0.88fr;
+            gap: 40px;
+            align-items: center;
+            width: 100%;
         }
 
-        @media (max-width: 900px) {
-            .pillar-block { grid-template-columns: 1fr; padding: 22px; }
-        }
-
-        .pillar-tag {
+        .pill {
             display: inline-block;
             font-size: 0.75rem;
-            font-weight: 800;
+            letter-spacing: 0.08em;
             text-transform: uppercase;
-            letter-spacing: 0.1em;
-            color: var(--orange-soft);
-            margin-bottom: 10px;
+            color: #ffb085;
+            background: var(--accent-soft);
+            border: 1px solid rgba(255, 106, 26, 0.35);
+            padding: 6px 12px;
+            border-radius: 999px;
+            margin-bottom: 18px;
+            font-weight: 600;
         }
 
-        .pillar-left h3 {
-            font-size: 1.4rem;
-            font-weight: 900;
-            line-height: 1.24;
-            margin-bottom: 14px;
-            color: var(--text);
-        }
-
-        .pillar-promise {
-            background-color: rgba(255, 255, 255, 0.03);
-            border-left: 3px solid var(--cyan);
-            padding: 12px 16px;
-            border-radius: 0 10px 10px 0;
-            font-size: 0.92rem;
-            color: var(--text-soft);
-            font-style: italic;
+        h1 {
+            font-size: clamp(2.1rem, 4vw, 3.3rem);
+            line-height: 1.08;
+            letter-spacing: -0.025em;
             margin-bottom: 18px;
         }
 
-        .pillar-specs {
+        h1 .highlight { color: var(--accent); }
+
+        .lead {
+            color: var(--muted);
+            font-size: 1.06rem;
+            max-width: 56ch;
+            margin-bottom: 26px;
+        }
+
+        .cta-row {
             display: flex;
             flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #090c10;
+            border: none;
+            padding: 13px 20px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .btn-primary:hover { background: var(--accent-hover); }
+
+        .btn-secondary {
+            background: var(--bg-elevated);
+            color: var(--text);
+            border: 1px solid var(--border);
+            padding: 13px 18px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .btn-secondary:hover { border-color: rgba(255, 255, 255, 0.25); }
+
+        .trust-line {
+            font-size: 0.86rem;
+            color: var(--muted);
+        }
+
+        /* Widget aperçu chat -> ouvre estimation.html */
+        .chat-card {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+        }
+
+        .chat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 18px;
+            background: var(--bg-card);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .chat-title {
+            font-size: 0.92rem;
+            font-weight: 700;
+        }
+
+        .chat-sub {
+            font-size: 0.76rem;
+            color: var(--muted);
+        }
+
+        .badge-live {
+            font-size: 0.72rem;
+            color: var(--ok);
+            background: rgba(39, 192, 125, 0.12);
+            border: 1px solid rgba(39, 192, 125, 0.3);
+            padding: 3px 8px;
+            border-radius: 999px;
+        }
+
+        .chat-body {
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
             gap: 10px;
         }
 
-        .spec-pill {
-            font-size: 0.8rem;
-            font-weight: 700;
-            padding: 6px 12px;
-            border-radius: 6px;
-            background-color: var(--orange-tint);
-            color: var(--orange-soft);
-            border: 1px solid rgba(255, 107, 26, 0.25);
-        }
-
-        .pillar-right h4 {
-            font-size: 0.8rem;
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-            color: var(--muted);
-            margin-bottom: 14px;
-        }
-
-        .deliverables-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 14px;
-        }
-
-        @media (max-width: 600px) {
-            .deliverables-grid { grid-template-columns: 1fr; }
-        }
-
-        .deliv-item {
-            background-color: rgba(7, 11, 18, 0.65);
-            border: 1px solid var(--line);
-            border-radius: 10px;
-            padding: 14px 16px;
-        }
-
-        .deliv-item strong {
-            display: block;
-            font-size: 0.9rem;
-            color: var(--text);
-            margin-bottom: 4px;
-        }
-
-        .deliv-item span {
-            font-size: 0.83rem;
-            color: var(--muted);
-            line-height: 1.45;
-            display: block;
-        }
-
-        .neutrality-banner {
-            margin-top: 32px;
-            padding: 20px 24px;
+        .msg.bot {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 11px 13px;
             border-radius: 12px;
-            border: 1px solid rgba(56, 189, 248, 0.25);
-            background-color: rgba(56, 189, 248, 0.05);
+            font-size: 0.88rem;
+            max-width: 92%;
+        }
+
+        .options {
             display: flex;
             flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 16px;
+            gap: 8px;
+            padding: 0 16px 14px;
         }
 
-        .neutrality-banner p {
-            font-size: 0.92rem;
-            color: var(--text-soft);
-            max-width: 820px;
+        .opt-btn {
+            background: var(--bg-card);
+            color: var(--text);
+            border: 1px solid var(--border);
+            padding: 7px 11px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: border-color 0.15s ease, color 0.15s ease;
         }
 
-        /* --- CLOSING & FOOTER --- */
-        .closing {
-            position: relative;
-            padding: 76px 0;
-            border-top: 1px solid var(--line);
-            background-color: #0c121e;
-            text-align: center;
-            overflow: hidden;
+        .opt-btn:hover {
+            border-color: var(--accent);
+            color: #ffb085;
         }
 
-        .closing-bg {
-            position: absolute;
-            inset: -24px;
-            background-image: url("https://img.magnific.com/premium-photo/focused-view-textured-running-track-lane-with-blurred-athletes-sprinting-background-sunny-outdoor-track-field-competition-event_937679-103951.jpg?semt=ais_hybrid&w=740&q=80");
-            background-size: cover;
-            background-position: center;
-            filter: blur(12px);
-            opacity: 0.12;
-            z-index: 0;
+        .chat-input {
+            display: flex;
+            gap: 8px;
+            padding: 12px 16px;
+            border-top: 1px solid var(--border);
+            background: var(--bg-card);
         }
 
-        .closing h2 {
-            font-size: 1.85rem;
-            font-weight: 900;
-            margin: 0 auto 22px;
-            max-width: 780px;
+        .chat-input input {
+            flex: 1;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 9px 12px;
+            border-radius: 8px;
+            font-size: 0.86rem;
         }
 
-        footer {
-            padding: 26px 0;
-            border-top: 1px solid var(--line);
-            color: var(--muted);
-            font-size: 0.84rem;
-            text-align: center;
+        .chat-input button {
+            background: var(--accent);
+            color: #090c10;
+            border: none;
+            font-weight: 700;
+            padding: 0 14px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        @media (max-width: 920px) {
+            main { align-items: flex-start; }
+            .hero { grid-template-columns: 1fr; gap: 28px; }
+            nav a:not(.btn-sm) { display: none; }
         }
     </style>
 </head>
 <body>
-
-<header class="hero">
-    <div class="hero-bg"></div>
-    <div class="hero-overlay"></div>
-    <div class="container">
-        <span class="eyebrow">Bordeaux &amp; Gironde • Tiers de confiance indépendant</span>
-        <h1>Construisons votre système d'information pour dérisquer et accélérer votre croissance</h1>
-        <p class="hero-sub">
-            Nous prenons la responsabilité de votre direction des systèmes d'information et alignons l'informatique sur vos objectifs business grâce à une ingénierie centrée sur la création de valeur.
-        </p>
-        <div class="actions">
-            <a href="#approches" class="btn btn-primary">Explorer les quatre approches</a>
-            <a href="#detail-offres" class="btn btn-ghost">Voir le détail des prestations</a>
+<div class="page-shell">
+    <header>
+        <div class="container nav-bar">
+            <a href="index.html" class="brand">PULSE <span>NWY</span></a>
+            <nav>
+                <a href="approches.html">Approches</a>
+                <a href="prestations.html">Prestations</a>
+                <a href="estimation.html">Estimation</a>
+                <a href="prestations.html#contact" class="btn-sm">Échanger 30 min</a>
+            </nav>
         </div>
-    </div>
-</header>
+    </header>
 
-<section id="approches" class="approaches">
-    <div class="approaches-bg"></div>
-    <div class="container">
-        <div class="section-head">
-            <h2>Quatre approches</h2>
-            <p>De l'audit flash au pilotage hebdomadaire : des formats modulables selon la maturité et les urgences de votre entreprise.</p>
-        </div>
-
-        <div class="grid-4">
-            <article class="card">
+    <main>
+        <div class="container">
+            <section class="hero">
                 <div>
-                    <div class="step">01</div>
-                    <h3>Audit &amp; Diagnostic SI</h3>
-                    <ul class="card-list">
-                        <li>Cartographier l'existant et la dépendance prestataires</li>
-                        <li>Lever les frictions techniques et fuites budgétaires</li>
-                        <li>Évaluer cyber, sauvegardes, PRA et conformité (RGPD / NIS2)</li>
-                        <li class="highlight">Détecter les opportunités d'optimisation et de productivité à fort ROI</li>
-                    </ul>
-                </div>
-                <div class="card-footer">
-                    <div class="card-meta">Plan d'action livré sous 5 à 10 jours</div>
-                    <a href="#offre-1" class="card-link">Détail du diagnostic →</a>
-                </div>
-            </article>
-
-            <article class="card">
-                <div>
-                    <div class="step">02</div>
-                    <h3>Optimisation &amp; Automatisation IA</h3>
-                    <ul class="card-list">
-                        <li>Immersion terrain pour simplifier vos parcours métiers</li>
-                        <li>Automatisation des tâches répétitives et cadrage IA étanche</li>
-                        <li class="highlight">Création de briques logicielles sur mesure sous supervision temps réel</li>
-                        <li>Formation des équipes (financement OPCO possible)</li>
-                    </ul>
-                </div>
-                <div class="card-footer">
-                    <div class="card-meta">Packs sur mesure cadrés (4 à 8 sem.)</div>
-                    <a href="#offre-2" class="card-link">Détail de l'accélérateur →</a>
-                </div>
-            </article>
-
-            <article class="card">
-                <div>
-                    <div class="step">03</div>
-                    <h3>Direction SI Externalisée</h3>
-                    <ul class="card-list">
-                        <li>Rituel hebdomadaire et présence régulière sur site</li>
-                        <li class="highlight">Pilotage des budgets, contrats MSP/télécoms et tarifs réseau</li>
-                        <li>Gouvernance cybersécurité, conformité et résilience</li>
-                        <li>Alignement stratégique et arbitrage au COMEX</li>
-                    </ul>
-                </div>
-                <div class="card-footer">
-                    <div class="card-meta">Participation au COMEX • 2 à 4 j/mois</div>
-                    <a href="#offre-3" class="card-link">Détail de l'accompagnement →</a>
-                </div>
-            </article>
-
-            <article class="card">
-                <div>
-                    <div class="step">04</div>
-                    <h3>Mission Commando</h3>
-                    <ul class="card-list">
-                        <li>Pilotage de bascule critique (ERP, CRM, refonte majeure)</li>
-                        <li class="highlight">Défense de vos intérêts face aux éditeurs et intégrateurs</li>
-                        <li>Due Diligence IT, post-fusion ou détourage (M&amp;A)</li>
-                        <li>Reprise en main opérationnelle en sortie de crise</li>
-                    </ul>
-                </div>
-                <div class="card-footer">
-                    <div class="card-meta">Intervention au forfait ou régie dédiée</div>
-                    <a href="#offre-4" class="card-link">Détail de la mission →</a>
-                </div>
-            </article>
-        </div>
-    </div>
-</section>
-
-<section id="detail-offres" class="offer-details">
-    <div class="container">
-        <div class="section-head">
-            <h2>Le détail de l'accompagnement</h2>
-            <p>Une approche pragmatique issue de 18 ans de terrain : sécuriser le socle avant d'accélérer les métiers.</p>
-        </div>
-
-        <div class="pillars-stack">
-            <div id="offre-1" class="pillar-block">
-                <div class="pillar-left">
-                    <span class="pillar-tag">Pilier 01 • Porte d'entrée</span>
-                    <h3>Diagnostic 360° « Risques, SI &amp; Maturité »</h3>
-                    <p class="pillar-promise">
-                        « Identifiez vos angles morts critiques (cyber, arrêt d'activité, dépendance prestataire), stoppez les fuites budgétaires et évaluez la maturité de vos processus pour moderniser sans risque. »
+                    <div class="pill">Bordeaux & Gironde • Tiers de confiance indépendant</div>
+                    <h1>Reprenez la maîtrise de votre SI, <span class="highlight">sans risque ni angle mort</span></h1>
+                    <p class="lead">
+                        Nous prenons la responsabilité de votre système d'information et alignons l'informatique sur vos objectifs business grâce à une ingénierie centrée sur la création de valeur.
                     </p>
-                    <div class="pillar-specs">
-                        <span class="spec-pill">3 à 5 jours d'audit</span>
-                        <span class="spec-pill">Forfait 3 500 € – 5 500 € HT</span>
+                    <div class="cta-row">
+                        <a class="btn-primary" href="estimation.html">Estimer mon besoin en 60 s</a>
+                        <a class="btn-secondary" href="approches.html">Explorer les quatre approches</a>
                     </div>
-                </div>
-                <div class="pillar-right">
-                    <h4>Ce que nous livrons concrètement</h4>
-                    <div class="deliverables-grid">
-                        <div class="deliv-item">
-                            <strong>Risques vitaux &amp; Continuité</strong>
-                            <span>Exposition ransomware, test réel des sauvegardes et du PRA, points de défaillance unique (SPOF), conformité RGPD / NIS2 et assurabilité.</span>
-                        </div>
-                        <div class="deliv-item">
-                            <strong>Audit flash &amp; Dépendance MSP</strong>
-                            <span>Revue de la gouvernance, des infrastructures/télécoms, du niveau d'enfermement prestataire et du portefeuille de licences.</span>
-                        </div>
-                        <div class="deliv-item">
-                            <strong>Gisements de productivité</strong>
-                            <span>Observation terrain des flux opérationnels pour repérer les ressaisies automatisables et cloisonner vos données sensibles.</span>
-                        </div>
-                        <div class="deliv-item">
-                            <strong>Restitution Comex chiffrée</strong>
-                            <span>Matrice de maturité claire et plan d'actions opérationnel sur 12 mois arbitré selon l'urgence sécurité et le ROI.</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div id="offre-2" class="pillar-block">
-                <div class="pillar-left">
-                    <span class="pillar-tag">Pilier 02 • Mode Projet</span>
-                    <h3>Accélérateur « Performance Métiers, IA &amp; Sur-Mesure »</h3>
-                    <p class="pillar-promise">
-                        « Fluidifiez vos parcours métiers, automatisez vos tâches répétitives ou déployez des outils sur mesure sous haute surveillance pour absorber votre croissance sans recruter. »
+                    <p class="trust-line">
+                        Audit cadré • Accélérateur IA & métiers • DSI externalisée • Mission commando
                     </p>
-                    <div class="pillar-specs">
-                        <span class="spec-pill">Mission 4 à 8 semaines</span>
-                        <span class="spec-pill">6 000 € – 12 000 € HT (part OPCO possible)</span>
-                    </div>
                 </div>
-                <div class="pillar-right">
-                    <h4>Ce que nous livrons concrètement</h4>
-                    <div class="deliverables-grid">
-                        <div class="deliv-item">
-                            <strong>Immersion « Vis ma vie »</strong>
-                            <span>Observation terrain (ADV, relation client, finance, logistique) pour simplifier les frictions avant toute automatisation.</span>
-                        </div>
-                        <div class="deliv-item">
-                            <strong>Gouvernance &amp; Fin du Shadow AI</strong>
-                            <span>Sélection des 3 chantiers les plus rentables, charte d'usage IA interne et étanchéité stricte des données de l'entreprise.</span>
-                        </div>
-                        <div class="deliv-item">
-                            <strong>Auto, IA &amp; Briques Sur Mesure</strong>
-                            <span>Flux automatisés (n8n, Make), connecteurs API ou portails métiers légers là où l'ERP bloque, avec alertes en temps réel.</span>
-                        </div>
-                        <div class="deliv-item">
-                            <strong>Formation finançable OPCO</strong>
-                            <span>Montée en compétences opérationnelle des équipes portée via un organisme certifié Qualiopi pour réduire le reste à charge.</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
 
-            <div id="offre-3" class="pillar-block">
-                <div class="pillar-left">
-                    <span class="pillar-tag">Pilier 03 • Récurrent</span>
-                    <h3>Direction SI Externalisée</h3>
-                    <p class="pillar-promise">
-                        « Un DSI expérimenté à vos côtés chaque semaine pour piloter vos prestataires à votre place, sécuriser votre activité et arbitrer vos investissements en toute indépendance. »
-                    </p>
-                    <div class="pillar-specs">
-                        <span class="spec-pill">Point hebdo + 1 à 2 j/mois sur site</span>
-                        <span class="spec-pill">1 800 € – 3 800 € HT / mois</span>
+                <aside class="chat-card" aria-label="Aperçu simulation de devis">
+                    <div class="chat-header">
+                        <div>
+                            <div class="chat-title">Simulation de devis express</div>
+                            <div class="chat-sub">Cliquez ou écrivez pour ouvrir le simulateur</div>
+                        </div>
+                        <span class="badge-live">60 s</span>
                     </div>
-                </div>
-                <div class="pillar-right">
-                    <h4>Ce que nous livrons concrètement</h4>
-                    <div class="deliverables-grid">
-                        <div class="deliv-item">
-                            <strong>Rituel hebdomadaire dirigeant</strong>
-                            <span>Point fixe de 45 min chaque semaine pour débloquer les sujets opérationnels et libérer votre charge mentale, complété sur site.</span>
-                        </div>
-                        <div class="deliv-item">
-                            <strong>FinOps &amp; Conditions réseau</strong>
-                            <span>Optimisation OPEX/CAPEX, renégociation MSP/éditeurs/télécoms et accès aux tarifs négociés de notre réseau de partenaires.</span>
-                        </div>
-                        <div class="deliv-item">
-                            <strong>Sécurité &amp; Conformité continue</strong>
-                            <span>Pilotage de la feuille de route cyber, mise en conformité RGPD/NIS2, suivi des garanties d'assurance et tests PRA.</span>
-                        </div>
-                        <div class="deliv-item">
-                            <strong>Gouvernance &amp; Synergies Comex</strong>
-                            <span>Suivi des SLA prestataires, alignement stratégique et coordination fluide avec vos autres conseils (DAF, Supply Chain, RH).</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
 
-            <div id="offre-4" class="pillar-block">
-                <div class="pillar-left">
-                    <span class="pillar-tag">Pilier 04 • Renfort Critique</span>
-                    <h3>Mission « Commando » — Transformation Critique</h3>
-                    <p class="pillar-promise">
-                        « Sécurisez vos moments de bascule (changement d'ERP, rachat d'entreprise, sortie de crise) avec un chef d'orchestre dédié qui défend vos intérêts face aux intégrateurs. »
-                    </p>
-                    <div class="pillar-specs">
-                        <span class="spec-pill">Temps dédié 3 à 9 mois</span>
-                        <span class="spec-pill">TJM 950 € – 1 100 € HT</span>
-                    </div>
-                </div>
-                <div class="pillar-right">
-                    <h4>Ce que nous livrons concrètement</h4>
-                    <div class="deliverables-grid">
-                        <div class="deliv-item">
-                            <strong>Cadrage &amp; Appels d'offres</strong>
-                            <span>Expression de besoin pragmatique, sélection objective des éditeurs et verrouillage contractuel avant signature.</span>
-                        </div>
-                        <div class="deliv-item">
-                            <strong>AMO Migration ERP / CRM</strong>
-                            <span>Pilotage serré des intégrateurs (Odoo, Sage, Dynamics, Salesforce), maîtrise des dérives budgétaires et recette métier.</span>
-                        </div>
-                        <div class="deliv-item">
-                            <strong>M&amp;A, Carve-out &amp; Due Diligence</strong>
-                            <span>Audit des risques IT avant acquisition, détourage informatique post-cession et convergence des systèmes d'information.</span>
-                        </div>
-                        <div class="deliv-item">
-                            <strong>Sortie de crise &amp; Reprise en main</strong>
-                            <span>Stabilisation d'un projet en dérive ou d'une dette technique bloquante, avec mobilisation d'experts spécialisés si requis.</span>
+                    <div class="chat-body">
+                        <div class="msg.bot msg bot">
+                            Bonjour. Choisissez un point de départ ou décrivez votre besoin : nous ouvrons la simulation complète.
                         </div>
                     </div>
-                </div>
-            </div>
+
+                    <div class="options">
+                        <button type="button" class="opt-btn" onclick="goEstimate('audit', '')">Audit & état des lieux SI</button>
+                        <button type="button" class="opt-btn" onclick="goEstimate('accel', '')">Automatisation / IA / sur-mesure</button>
+                        <button type="button" class="opt-btn" onclick="goEstimate('dsi', '')">Pilotage DSI récurrent</button>
+                        <button type="button" class="opt-btn" onclick="goEstimate('commando', '')">Bascule / crise / M&A</button>
+                    </div>
+
+                    <form class="chat-input" id="quickChatForm">
+                        <input id="quickChatInput" type="text" placeholder="Ex : 80 pers., refonte ERP, besoin d'un cadrage..." />
+                        <button type="submit">Simuler</button>
+                    </form>
+                </aside>
+            </section>
         </div>
+    </main>
+</div>
 
-        <div class="neutrality-banner">
-            <p>
-                <strong>Engagement de neutralité totale :</strong> Zéro revente de matériel, zéro licence facturée, zéro rétrocommission prestataire. Nos recommandations sont guidées uniquement par le ROI et la pérennité de votre entreprise.
-            </p>
-            <a href="#cta" class="btn btn-ghost">Planifier un échange de 30 min</a>
-        </div>
-    </div>
-</section>
+<script>
+    function goEstimate(need, prompt) {
+        const params = new URLSearchParams();
+        if (need) params.set("need", need);
+        if (prompt) params.set("prompt", prompt);
+        const query = params.toString();
+        window.location.href = query ? `estimation.html?${query}` : "estimation.html";
+    }
 
-<section id="cta" class="closing">
-    <div class="closing-bg"></div>
-    <div class="container">
-        <h2>Votre système d'information comme levier direct de votre développement</h2>
-        <a href="mailto:contact@pulsenwy.fr" class="btn btn-primary">Échanger sur votre SI</a>
-    </div>
-</section>
-
-<footer>
-    <div class="container">
-        <span>Pulse NWY — Direction SI Externalisée &amp; Ingénierie Logicielle • Bordeaux &amp; Gironde</span>
-    </div>
-</footer>
-
+    document.getElementById("quickChatForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const val = document.getElementById("quickChatInput").value.trim();
+        goEstimate("", val);
+    });
+</script>
 </body>
 </html>
