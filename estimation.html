@@ -64,7 +64,7 @@
 
         nav {
             display: flex;
-            gap: 26px;
+            gap: 24px;
             align-items: center;
             font-size: 0.92rem;
             color: var(--muted);
@@ -122,7 +122,6 @@
             align-items: start;
         }
 
-        /* Panneau style Padelista : chips rapides + chat guidé */
         .sim-panel {
             background: var(--bg-elevated);
             border: 1px solid var(--border);
@@ -224,7 +223,6 @@
             cursor: pointer;
         }
 
-        /* Carte récapitulatif / devis indicatif */
         .estimate-card {
             background: var(--bg-elevated);
             border: 1px solid rgba(255, 106, 26, 0.35);
@@ -311,7 +309,7 @@
             cursor: pointer;
         }
 
-        @media (max-width: 900px) {
+        @media (max-width: 960px) {
             .sim-layout { grid-template-columns: 1fr; }
             .estimate-card { position: static; }
             nav a:not(.btn-sm) { display: none; }
@@ -323,9 +321,11 @@
     <div class="container nav-bar">
         <a href="index.html" class="brand">PULSE <span>NWY</span></a>
         <nav>
+            <a href="index.html">Accueil</a>
             <a href="approches.html">Approches</a>
             <a href="prestations.html">Prestations</a>
             <a href="estimation.html" class="active">Estimation</a>
+            <a href="fondateur.html">Le Fondateur</a>
             <a href="prestations.html#contact" class="btn-sm">Échanger 30 min</a>
         </nav>
     </div>
@@ -511,7 +511,6 @@
         renderCard();
     });
 
-    // Initialisation depuis les paramètres éventuels transmis par index.html
     const params = new URLSearchParams(window.location.search);
     const initialNeed = params.get("need");
     const initialPrompt = params.get("prompt");

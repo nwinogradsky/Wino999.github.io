@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pulse NWY — Nicolas Winogradsky, Fondateur</title>
+    <style>
+        :root {
+            --bg: #070b10;
+            --bg-elevated: #0e151f;
+            --bg-card: #121b27;
+            --border: rgba(255, 255, 255, 0.1);
+            --text: #f3f6fa;
+            --muted: #9aa7b8;
+            --accent: #ff6a1a;
+            --accent-hover: #ff7d38;
+            --accent-soft: rgba(255, 106, 26, 0.14);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: radial-gradient(circle at 15% 10%, rgba(255, 106, 26, 0.08), transparent 45%),
+            radial-gradient(circle at 85% 30%, rgba(56, 130, 246, 0.07), transparent 45%),
+            var(--bg);
+            color: var(--text);
+            line-height: 1.55;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        header {
+            border-bottom: 1px solid var(--border);
+            background: rgba(7, 11, 16, 0.85);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 20;
+        }
+
+        .nav-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 70px;
+        }
+
+        .brand {
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            font-size: 1.08rem;
+            color: var(--text);
+            text-decoration: none;
+        }
+
+        .brand span { color: var(--accent); }
+
+        nav {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+            font-size: 0.92rem;
+            color: var(--muted);
+        }
+
+        nav a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        nav a:hover, nav a.active { color: var(--text); font-weight: 600; }
+
+        .btn-sm {
+            background: var(--accent);
+            color: #090c10 !important;
+            font-weight: 700;
+            padding: 9px 15px;
+            border-radius: 8px;
+        }
+
+        .btn-sm:hover { background: var(--accent-hover); }
+
+        /* Hero Fondateur */
+        .founder-hero {
+            padding: 52px 0 40px;
+            display: grid;
+            grid-template-columns: 1.25fr 0.75fr;
+            gap: 36px;
+            align-items: center;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #ffb085;
+            background: var(--accent-soft);
+            border: 1px solid rgba(255, 106, 26, 0.35);
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        h1 {
+            font-size: clamp(2rem, 3.6vw, 2.9rem);
+            line-height: 1.1;
+            margin-bottom: 16px;
+        }
+
+        h1 span { color: var(--accent); }
+
+        .intro-text {
+            color: #d6dfeb;
+            font-size: 1.03rem;
+            margin-bottom: 14px;
+            max-width: 60ch;
+        }
+
+        .intro-sub {
+            color: var(--muted);
+            font-size: 0.96rem;
+            margin-bottom: 24px;
+            max-width: 60ch;
+        }
+
+        .kpi-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .kpi-pill {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 10px 14px;
+            font-size: 0.85rem;
+        }
+
+        .kpi-pill strong {
+            color: var(--accent);
+            font-size: 1rem;
+            display: block;
+        }
+
+        .photo-card {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 18px;
+            text-align: center;
+        }
+
+        .photo-frame {
+            width: 100%;
+            aspect-ratio: 4 / 4.4;
+            border-radius: 12px;
+            overflow: hidden;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 14px;
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .photo-fallback {
+            color: var(--muted);
+            font-size: 0.86rem;
+            padding: 20px;
+        }
+
+        .photo-caption {
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+
+        .photo-role {
+            font-size: 0.8rem;
+            color: var(--muted);
+        }
+
+        /* Sections */
+        .section-block {
+            padding: 28px 0;
+        }
+
+        .section-title {
+            font-size: 1.45rem;
+            margin-bottom: 8px;
+        }
+
+        .section-desc {
+            color: var(--muted);
+            font-size: 0.96rem;
+            margin-bottom: 22px;
+        }
+
+        /* Apports PME */
+        .value-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .value-card {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 22px;
+        }
+
+        .value-card h3 {
+            font-size: 1.05rem;
+            margin-bottom: 8px;
+            color: #ffb085;
+        }
+
+        .value-card p {
+            font-size: 0.9rem;
+            color: var(--muted);
+        }
+
+        /* Parcours */
+        .timeline {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .xp-card {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 22px;
+        }
+
+        .xp-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 10px;
+            margin-bottom: 8px;
+            flex-wrap: wrap;
+        }
+
+        .xp-role {
+            font-weight: 700;
+            font-size: 1.02rem;
+        }
+
+        .xp-date {
+            font-size: 0.78rem;
+            color: #ffb085;
+            background: var(--accent-soft);
+            padding: 3px 9px;
+            border-radius: 999px;
+            font-weight: 600;
+        }
+
+        .xp-org {
+            font-size: 0.84rem;
+            color: var(--muted);
+            margin-bottom: 10px;
+        }
+
+        .xp-card p {
+            font-size: 0.9rem;
+            color: #d6dfeb;
+        }
+
+        /* ADN Sportif */
+        .sport-box {
+            background: var(--bg-elevated);
+            border: 1px solid rgba(255, 106, 26, 0.35);
+            border-radius: 18px;
+            padding: 28px;
+            margin: 18px 0 36px;
+        }
+
+        .sport-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .sport-head h2 {
+            font-size: 1.4rem;
+            margin-bottom: 6px;
+        }
+
+        .sport-head p {
+            color: var(--muted);
+            font-size: 0.95rem;
+            max-width: 66ch;
+        }
+
+        .sport-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+        }
+
+        .sport-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px;
+        }
+
+        .sport-item strong {
+            display: block;
+            font-size: 0.94rem;
+            color: var(--text);
+            margin-bottom: 5px;
+        }
+
+        .sport-item span {
+            font-size: 0.86rem;
+            color: var(--muted);
+        }
+
+        /* CTA bas de page */
+        .cta-banner {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 32px;
+            text-align: center;
+            margin-bottom: 44px;
+        }
+
+        .cta-banner h2 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .cta-banner p {
+            color: var(--muted);
+            margin-bottom: 20px;
+        }
+
+        .cta-actions {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #090c10;
+            text-decoration: none;
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.94rem;
+        }
+
+        .btn-primary:hover { background: var(--accent-hover); }
+
+        .btn-secondary {
+            background: var(--bg-card);
+            color: var(--text);
+            border: 1px solid var(--border);
+            text-decoration: none;
+            padding: 12px 18px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.94rem;
+        }
+
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 24px 0;
+            color: var(--muted);
+            font-size: 0.85rem;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        footer a {
+            color: #ffb085;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        @media (max-width: 960px) {
+            .founder-hero { grid-template-columns: 1fr; }
+            .value-grid, .timeline, .sport-grid { grid-template-columns: 1fr; }
+            nav a:not(.btn-sm) { display: none; }
+        }
+    </style>
+</head>
+<body>
+<header>
+    <div class="container nav-bar">
+        <a href="index.html" class="brand">PULSE <span>NWY</span></a>
+        <nav>
+            <a href="index.html">Accueil</a>
+            <a href="approches.html">Approches</a>
+            <a href="prestations.html">Prestations</a>
+            <a href="estimation.html">Estimation</a>
+            <a href="fondateur.html" class="active">Le Fondateur</a>
+            <a href="prestations.html#contact" class="btn-sm">Échanger 30 min</a>
+        </nav>
+    </div>
+</header>
+
+<div class="container">
+    <section class="founder-hero">
+        <div>
+            <div class="eyebrow">Le Fondateur • Bordeaux & Gironde</div>
+            <h1>Nicolas Winogradsky — <span>L'exigence terrain au service des dirigeants</span></h1>
+            <p class="intro-text">
+                Après 18 ans à piloter des systèmes d'information complexes, des budgets jusqu'à 4,3 M€ et des équipes pluridisciplinaires en France et à l'international, j'ai fondé Pulse NWY pour mettre cette rigueur à portée directe des dirigeants de PME et ETI en Gironde.
+            </p>
+            <p class="intro-sub">
+                Mon moteur : l'impact concret, la proximité avec les équipes métiers et des décisions utiles qui se voient rapidement sur le terrain — loin des couches d'abstraction inutiles.
+            </p>
+            <div class="kpi-strip">
+                <div class="kpi-pill"><strong>18 ans</strong>d'expérience IT & business</div>
+                <div class="kpi-pill"><strong>0 → 1</strong>studios & produits lancés</div>
+                <div class="kpi-pill"><strong>99,9 %</strong>exigence disponibilité & SLA</div>
+                <div class="kpi-pill"><strong>100 %</strong>indépendant & sans revente</div>
+            </div>
+        </div>
+
+        <aside class="photo-card">
+            <div class="photo-frame">
+                <img src="photo-cv.jpg" alt="Nicolas Winogradsky, Fondateur de Pulse NWY" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                <div class="photo-fallback" style="display:none;">
+                    Déposez votre photo à la racine du dépôt sous le nom <strong>photo-cv.jpg</strong>
+                </div>
+            </div>
+            <div class="photo-caption">Nicolas Winogradsky</div>
+            <div class="photo-role">Fondateur • DSI Externalisé & Ingénierie SI</div>
+        </aside>
+    </section>
+
+    <section class="section-block">
+        <h2 class="section-title">Ce que j'apporte concrètement à une PME ou une ETI</h2>
+        <p class="section-desc">La double lecture d'un directeur informatique habitué aux comités de direction et d'un ingénieur capable de mettre les mains dans l'architecture.</p>
+        <div class="value-grid">
+            <div class="value-card">
+                <h3>Un bras droit indépendant au Comex</h3>
+                <p>Traduire les sujets techniques en arbitrages financiers et opérationnels clairs, challenger vos prestataires et défendre vos intérêts sans aucun conflit d'intérêt.</p>
+            </div>
+            <div class="value-card">
+                <h3>La culture du « bâtir juste »</h3>
+                <p>Reprendre un existant fragile, sécuriser la continuité d'activité et déployer des automatisations ou briques sur mesure ciblées là où vos outils actuels bloquent.</p>
+            </div>
+            <div class="value-card">
+                <h3>L'ancrage terrain avant l'outil</h3>
+                <p>Partir du quotidien réel de vos équipes (ADV, logistique, finance, commerce) pour simplifier les flux avant d'investir un euro dans la technologie.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-block">
+        <h2 class="section-title">Un parcours forgé entre grands environnements et entrepreneuriat</h2>
+        <p class="section-desc">Ingénieur diplômé (ESIGELEC & DUT Télécoms et Réseaux), avec une trajectoire guidée par la livraison et la création de valeur.</p>
+        <div class="timeline">
+            <article class="xp-card">
+                <div class="xp-top">
+                    <span class="xp-role">Engineering Manager — In-Store & Store Layout</span>
+                    <span class="xp-date">Bordeaux • Depuis 2024</span>
+                </div>
+                <div class="xp-org">Decathlon</div>
+                <p>Pilotage de solutions stratégiques mondiales, reprise et assainissement d'un applicatif à forte dette technique, lancement d'un MVP international en 4 mois et maintien de standards SLO à 99,9 %.</p>
+            </article>
+
+            <article class="xp-card">
+                <div class="xp-top">
+                    <span class="xp-role">Co-Fondateur & CTO</span>
+                    <span class="xp-date">2019 – 2025</span>
+                </div>
+                <div class="xp-org">Dashlean</div>
+                <p>Création et direction d'un studio d'innovation et hub d'expertises (15 personnes) : conception et mise en production de solutions web et SaaS sur mesure pour 15 comptes PME/ETI et lancement de produits propres.</p>
+            </article>
+
+            <article class="xp-card">
+                <div class="xp-top">
+                    <span class="xp-role">Digital Studio Leader & Intrapreneur</span>
+                    <span class="xp-date">2017 – 2024</span>
+                </div>
+                <div class="xp-org">Decathlon Paris</div>
+                <p>Structuration de 0 à 25 personnes (budget 4,3 M€) d'un pôle de conseil et réalisation sur mesure immergé sur le terrain : déploiement national conforme RGPD en 3 mois et outils d'aide à la décision.</p>
+            </article>
+
+            <article class="xp-card">
+                <div class="xp-top">
+                    <span class="xp-role">Chef de Projet IT International & MOA Finance</span>
+                    <span class="xp-date">2008 – 2017</span>
+                </div>
+                <div class="xp-org">Decathlon International • BNP Paribas Fortis • EuraNova / Elia</div>
+                <p>Ouverture de systèmes d'encaissement et monétique dans une dizaine de pays, intégration d'applications critiques (EAI), harmonisation financière et développement commercial B2B.</p>
+            </article>
+        </div>
+    </section>
+
+    <section class="sport-box">
+        <div class="sport-head">
+            <div>
+                <h2>L'ADN du sport : vitalité, endurance et collectif</h2>
+                <p>
+                    Le sport n'est pas un décor sur mon CV, c'est ma grille de lecture au quotidien : tenir la distance dans l'effort, garder la lucidité sous pression et faire gagner un collectif.
+                </p>
+            </div>
+        </div>
+        <div class="sport-grid">
+            <div class="sport-item">
+                <strong>Engagement & Collectif</strong>
+                <span>18 ans de judo (ceinture noire 1er dan) et 10 ans de rugby (flanker puis coach) : le respect du cadre, la solidarité dans les moments durs et le sens de l'impact utile.</span>
+            </div>
+            <div class="sport-item">
+                <strong>Intensité & Réactivité</strong>
+                <span>Squash en compétition, padel et basket : lecture rapide du jeu, capacité d'adaptation immédiate et goût du dépassement sur chaque échange.</span>
+            </div>
+            <div class="sport-item">
+                <strong>Endurance & Prise de hauteur</strong>
+                <span>Course à pied, musculation, treks en altitude et parapente : la préparation rigoureuse, le calme dans l'analyse et la capacité à tenir un cap dans la durée.</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-banner">
+        <h2>Envie d'échanger directement sur vos enjeux SI ?</h2>
+        <p>30 minutes sans filtre pour faire le point sur votre organisation, vos prestataires ou vos projets en cours.</p>
+        <div class="cta-actions">
+            <a href="prestations.html#contact" class="btn-primary">Planifier un échange de 30 min</a>
+            <a href="estimation.html" class="btn-secondary">Simuler mon besoin en 60 s</a>
+        </div>
+    </section>
+
+    <footer>
+        <span>Pulse NWY — Nicolas Winogradsky • Bordeaux & Gironde</span>
+        <a href="approches.html">Explorer les 4 approches →</a>
+    </footer>
+</div>
+</body>
+</html>

@@ -71,7 +71,7 @@
 
         nav {
             display: flex;
-            gap: 26px;
+            gap: 24px;
             align-items: center;
             font-size: 0.92rem;
             color: var(--muted);
@@ -183,6 +183,14 @@
             color: var(--muted);
         }
 
+        .trust-line a {
+            color: #ffb085;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .trust-line a:hover { text-decoration: underline; }
+
         /* Widget aperçu chat -> ouvre estimation.html */
         .chat-card {
             background: var(--bg-elevated);
@@ -287,7 +295,7 @@
             cursor: pointer;
         }
 
-        @media (max-width: 920px) {
+        @media (max-width: 960px) {
             main { align-items: flex-start; }
             .hero { grid-template-columns: 1fr; gap: 28px; }
             nav a:not(.btn-sm) { display: none; }
@@ -300,9 +308,11 @@
         <div class="container nav-bar">
             <a href="index.html" class="brand">PULSE <span>NWY</span></a>
             <nav>
+                <a href="index.html" class="active">Accueil</a>
                 <a href="approches.html">Approches</a>
                 <a href="prestations.html">Prestations</a>
                 <a href="estimation.html">Estimation</a>
+                <a href="fondateur.html">Le Fondateur</a>
                 <a href="prestations.html#contact" class="btn-sm">Échanger 30 min</a>
             </nav>
         </div>
@@ -322,7 +332,7 @@
                         <a class="btn-secondary" href="approches.html">Explorer les quatre approches</a>
                     </div>
                     <p class="trust-line">
-                        Audit cadré • Accélérateur IA & métiers • DSI externalisée • Mission commando
+                        Audit cadré • Accélérateur IA & métiers • DSI externalisée • Mission commando — <a href="fondateur.html">Découvrir le fondateur →</a>
                     </p>
                 </div>
 
@@ -336,7 +346,7 @@
                     </div>
 
                     <div class="chat-body">
-                        <div class="msg.bot msg bot">
+                        <div class="msg bot">
                             Bonjour. Choisissez un point de départ ou décrivez votre besoin : nous ouvrons la simulation complète.
                         </div>
                     </div>
