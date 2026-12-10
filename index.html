@@ -20,6 +20,10 @@
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             background: radial-gradient(circle at 15% 15%, rgba(255, 106, 26, 0.08), transparent 45%),
@@ -28,12 +32,6 @@
             color: var(--text);
             line-height: 1.5;
             min-height: 100vh;
-        }
-
-        .page-shell {
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
         }
 
         .container {
@@ -95,11 +93,14 @@
 
         .btn-sm:hover { background: var(--accent-hover); }
 
-        main {
-            flex: 1;
+        /* Ligne de flottaison : occupe exactement la hauteur restante de l'écran */
+        .above-fold {
+            min-height: calc(100vh - 70px);
             display: flex;
-            align-items: center;
-            padding: 28px 0;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            padding: 28px 0 54px;
         }
 
         .hero {
@@ -295,77 +296,335 @@
             cursor: pointer;
         }
 
+        /* Indicateur subtil de scroll */
+        .scroll-cue {
+            position: absolute;
+            bottom: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 0.74rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            opacity: 0.75;
+            transition: opacity 0.2s ease, color 0.2s ease;
+        }
+
+        .scroll-cue:hover {
+            opacity: 1;
+            color: #ffb085;
+        }
+
+        .scroll-cue svg {
+            width: 18px;
+            height: 18px;
+            stroke: var(--accent);
+            animation: subtleBounce 2.2s infinite ease-in-out;
+        }
+
+        @keyframes subtleBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(5px); }
+        }
+
+        /* Section Approches (ex-approches.html fusionnée sous la ligne de flottaison) */
+        .approaches-section {
+            border-top: 1px solid var(--border);
+            padding: 64px 0 40px;
+            scroll-margin-top: 70px;
+        }
+
+        .section-head {
+            max-width: 720px;
+            margin-bottom: 36px;
+        }
+
+        .eyebrow {
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.09em;
+            color: #ffb085;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .section-head h2 {
+            font-size: clamp(1.85rem, 3.2vw, 2.5rem);
+            line-height: 1.15;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            font-size: 1.03rem;
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+            padding-bottom: 48px;
+        }
+
+        .card {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .card:hover {
+            border-color: rgba(255, 106, 26, 0.45);
+            transform: translateY(-2px);
+        }
+
+        .num {
+            font-size: 0.85rem;
+            font-weight: 800;
+            color: var(--accent);
+            letter-spacing: 0.08em;
+            margin-bottom: 10px;
+        }
+
+        .card h3 {
+            font-size: 1.32rem;
+            margin-bottom: 16px;
+        }
+
+        .card ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            color: #d6dfeb;
+            font-size: 0.94rem;
+            margin-bottom: 24px;
+        }
+
+        .card li {
+            padding-left: 16px;
+            position: relative;
+        }
+
+        .card li::before {
+            content: "•";
+            color: var(--accent);
+            position: absolute;
+            left: 0;
+            font-weight: 700;
+        }
+
+        .card-foot {
+            padding-top: 16px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            font-size: 0.82rem;
+            color: var(--muted);
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 6px 10px;
+            border-radius: 8px;
+        }
+
+        .link-arrow {
+            color: #ffb085;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .link-arrow:hover { color: var(--accent); }
+
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 24px 0;
+            color: var(--muted);
+            font-size: 0.85rem;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
         @media (max-width: 960px) {
-            main { align-items: flex-start; }
+            .above-fold { min-height: auto; padding: 28px 0 40px; }
             .hero { grid-template-columns: 1fr; gap: 28px; }
+            .grid-4 { grid-template-columns: 1fr; }
+            .scroll-cue { display: none; }
             nav a:not(.btn-sm) { display: none; }
         }
     </style>
 </head>
 <body>
-<div class="page-shell">
-    <header>
-        <div class="container nav-bar">
-            <a href="index.html" class="brand">PULSE <span>NWY</span></a>
-            <nav>
-                <a href="index.html" class="active">Accueil</a>
-                <a href="approches.html">Approches</a>
-                <a href="prestations.html">Prestations</a>
-                <a href="estimation.html">Estimation</a>
-                <a href="fondateur.html">Le Fondateur</a>
-                <a href="prestations.html#contact" class="btn-sm">Échanger 30 min</a>
-            </nav>
-        </div>
-    </header>
+<header>
+    <div class="container nav-bar">
+        <a href="index.html" class="brand">PULSE <span>NWY</span></a>
+        <nav>
+            <a href="index.html" class="active">Accueil</a>
+            <a href="prestations.html">Prestations</a>
+            <a href="estimation.html">Estimation</a>
+            <a href="perimetre.html">Périmètre</a>
+            <a href="fondateur.html">Le Fondateur</a>
+            <a href="prestations.html#contact" class="btn-sm">Échanger 30 min</a>
+        </nav>
+    </div>
+</header>
 
-    <main>
-        <div class="container">
-            <section class="hero">
-                <div>
-                    <div class="pill">Bordeaux & Gironde • DSI externalisée</div>
-                    <h1>Maîtrisez et optimisez votre SI, <span class="highlight">sans risque ni angle mort</span></h1>
-                    <p class="lead">
-                        Nous prenons la responsabilité de votre système d'information et alignons l'informatique sur vos objectifs business grâce à une ingénierie centrée sur la création de valeur.
-                    </p>
-                    <div class="cta-row">
-                        <a class="btn-primary" href="estimation.html">Estimer mon besoin en 60 s</a>
-                        <a class="btn-secondary" href="approches.html">Explorer les quatre approches</a>
+<div class="container">
+    <section class="above-fold">
+        <div class="hero">
+            <div>
+                <div class="pill">DSI externalisée • PME & ETI • Bordeaux & Gironde</div>
+                <h1>Optimisez votre système d'information, <span class="highlight">sans risque ni angle mort</span></h1>
+                <p class="lead">
+                    Nous prenons la responsabilité de votre système d'information et alignons l'informatique sur vos objectifs business grâce à une ingénierie centrée sur la création de valeur.
+                </p>
+                <div class="cta-row">
+                    <a class="btn-primary" href="estimation.html">Estimer mon besoin en 60 s</a>
+                    <a class="btn-secondary" href="#approches">Explorer les quatre approches</a>
+                </div>
+                <p class="trust-line">
+                    Diagnostic 360° • Mode Projet & Sur Mesure • DSI externalisée • Mission commando — <a href="perimetre.html">Voir le périmètre →</a>
+                </p>
+            </div>
+
+            <aside class="chat-card" aria-label="Aperçu simulation de devis">
+                <div class="chat-header">
+                    <div>
+                        <div class="chat-title">Simulation de devis express</div>
+                        <div class="chat-sub">Cliquez ou écrivez pour ouvrir le simulateur</div>
                     </div>
-                    <p class="trust-line">
-                        Diagnostic 360° • Mode Projet & Sur Mesure • DSI externalisée • Mission commando — <a href="fondateur.html">Découvrir le fondateur →</a>
-                    </p>
+                    <span class="badge-live">60 s</span>
                 </div>
 
-                <aside class="chat-card" aria-label="Aperçu simulation de devis">
-                    <div class="chat-header">
-                        <div>
-                            <div class="chat-title">Simulation de devis express</div>
-                            <div class="chat-sub">Cliquez ou écrivez pour ouvrir le simulateur</div>
-                        </div>
-                        <span class="badge-live">60 s</span>
+                <div class="chat-body">
+                    <div class="msg bot">
+                        Bonjour. Choisissez un point de départ ou décrivez votre besoin : nous ouvrons la simulation complète.
                     </div>
+                </div>
 
-                    <div class="chat-body">
-                        <div class="msg bot">
-                            Bonjour. Choisissez un point de départ ou décrivez votre besoin : nous ouvrons la simulation complète.
-                        </div>
-                    </div>
+                <div class="options">
+                    <button type="button" class="opt-btn" onclick="goEstimate('audit', '')">Diagnostic 360° SI</button>
+                    <button type="button" class="opt-btn" onclick="goEstimate('accel', '')">Mode Projet / IA / Sur Mesure</button>
+                    <button type="button" class="opt-btn" onclick="goEstimate('dsi', '')">Direction SI Externalisée</button>
+                    <button type="button" class="opt-btn" onclick="goEstimate('commando', '')">Mission Commando</button>
+                </div>
 
-                    <div class="options">
-                        <button type="button" class="opt-btn" onclick="goEstimate('audit', '')">Diagnostic 360° SI</button>
-                        <button type="button" class="opt-btn" onclick="goEstimate('accel', '')">Mode Projet / IA / Sur Mesure</button>
-                        <button type="button" class="opt-btn" onclick="goEstimate('dsi', '')">Direction SI Externalisée</button>
-                        <button type="button" class="opt-btn" onclick="goEstimate('commando', '')">Mission Commando</button>
-                    </div>
-
-                    <form class="chat-input" id="quickChatForm">
-                        <input id="quickChatInput" type="text" placeholder="Ex : 80 pers., brique métier ou refonte ERP..." />
-                        <button type="submit">Simuler</button>
-                    </form>
-                </aside>
-            </section>
+                <form class="chat-input" id="quickChatForm">
+                    <input id="quickChatInput" type="text" placeholder="Ex : 80 pers., brique métier ou refonte ERP..." />
+                    <button type="submit">Simuler</button>
+                </form>
+            </aside>
         </div>
-    </main>
+
+        <a href="#approches" class="scroll-cue" aria-label="Découvrir les quatre approches">
+            <span>Approches</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 9l6 6 6-6" />
+            </svg>
+        </a>
+    </section>
+
+    <section class="approaches-section" id="approches">
+        <div class="section-head">
+            <div class="eyebrow">Modes d'intervention</div>
+            <h2>Quatre approches modulables</h2>
+            <p class="subtitle">
+                De l'audit flash au pilotage hebdomadaire : des formats adaptés selon la maturité et les urgences de votre entreprise.
+            </p>
+        </div>
+
+        <div class="grid-4">
+            <article class="card">
+                <div>
+                    <div class="num">01</div>
+                    <h3>Diagnostic 360° SI</h3>
+                    <ul>
+                        <li>Cartographier l'existant et la dépendance prestataires</li>
+                        <li>Lever les frictions techniques et fuites budgétaires</li>
+                        <li>Évaluer cyber, sauvegardes, PRA et conformité (RGPD / NIS2)</li>
+                        <li>Détecter les opportunités d'optimisation et de productivité à fort ROI</li>
+                    </ul>
+                </div>
+                <div class="card-foot">
+                    <span class="tag">3 500 € – 7 500 € HT • 3 à 5 j</span>
+                    <a href="prestations.html#pilier-01" class="link-arrow">Détail du diagnostic →</a>
+                </div>
+            </article>
+
+            <article class="card">
+                <div>
+                    <div class="num">02</div>
+                    <h3>Mode Projet : IA, Auto & Sur Mesure</h3>
+                    <ul>
+                        <li>Immersion terrain pour simplifier vos parcours métiers</li>
+                        <li>Automatisation des tâches répétitives et cadrage IA étanche</li>
+                        <li>Création de briques logicielles sur mesure sous supervision temps réel</li>
+                        <li>Formation des équipes (financement OPCO possible)</li>
+                    </ul>
+                </div>
+                <div class="card-foot">
+                    <span class="tag">6 000 € – 55 000+ € HT • 4 à 12+ sem.</span>
+                    <a href="prestations.html#pilier-02" class="link-arrow">Détail du mode projet →</a>
+                </div>
+            </article>
+
+            <article class="card">
+                <div>
+                    <div class="num">03</div>
+                    <h3>Direction SI Externalisée</h3>
+                    <ul>
+                        <li>Rituel hebdomadaire et présence régulière sur site</li>
+                        <li>Pilotage des budgets, contrats MSP/télécoms et tarifs réseau</li>
+                        <li>Gouvernance cybersécurité, conformité et résilience</li>
+                        <li>Alignement stratégique et arbitrage au COMEX</li>
+                    </ul>
+                </div>
+                <div class="card-foot">
+                    <span class="tag">1 800 € – 3 800 € HT / mois • 2 à 4 j/mois</span>
+                    <a href="prestations.html#pilier-03" class="link-arrow">Détail de l'accompagnement →</a>
+                </div>
+            </article>
+
+            <article class="card">
+                <div>
+                    <div class="num">04</div>
+                    <h3>Mission Commando</h3>
+                    <ul>
+                        <li>Pilotage de bascule critique (ERP, CRM, refonte majeure)</li>
+                        <li>Défense de vos intérêts face aux éditeurs et intégrateurs</li>
+                        <li>Due Diligence IT, post-fusion ou détourage (M&A)</li>
+                        <li>Reprise en main opérationnelle en sortie de crise</li>
+                    </ul>
+                </div>
+                <div class="card-foot">
+                    <span class="tag">TJM 950 € – 1 100 € HT • 3 à 9 mois</span>
+                    <a href="prestations.html#pilier-04" class="link-arrow">Détail de la mission →</a>
+                </div>
+            </article>
+        </div>
+
+        <footer>
+            <span>Pulse NWY — Direction SI Externalisée & Ingénierie Logicielle • Bordeaux & Gironde</span>
+            <a href="perimetre.html" class="link-arrow">Découvrir le périmètre d'intervention →</a>
+        </footer>
+    </section>
 </div>
 
 <script>
